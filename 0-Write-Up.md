@@ -37,13 +37,14 @@ The methods should cover a full description of your methods so a reader can repr
 
 If you submitted multiple predictions, please specify which is the difference among them (e.g. only parameters tuning or different algorithms). If needed, you can decide to write one sub-paragraph for each submission.
 ```
+
 ### Submission 1 
 
-`ON/OFF:` ???
+`ON/OFF:` tsfresh
 
-`Tremor:` ???
+`Tremor:` tsfresh
 
-`Dyskinesia:` ???
+`Dyskinesia:` tsfresh
 
 ### Submisssion 2 
 
