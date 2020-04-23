@@ -48,6 +48,8 @@ If you submitted multiple predictions, please specify which is the difference am
 
 ### Submisssion 2 
 
+With normalization I think?
+
 `ON/OFF:` tsfresh
 
 `Tremor:` tsfresh & SVR, using Gradient Boosting Regression for fusion
