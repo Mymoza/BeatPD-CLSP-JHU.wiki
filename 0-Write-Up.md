@@ -37,6 +37,39 @@ The methods should cover a full description of your methods so a reader can repr
 
 If you submitted multiple predictions, please specify which is the difference among them (e.g. only parameters tuning or different algorithms). If needed, you can decide to write one sub-paragraph for each submission.
 ```
+### Submission 1 
+
+`ON/OFF:` ???
+
+`Tremor:` ???
+
+`Dyskinesia:` ???
+
+### Submisssion 2 
+
+`ON/OFF:` tsfresh
+
+`Tremor:` tsfresh & SVR, using Gradient Boosting Regression for fusion
+
+`Dyskinesia:` tsfresh & SVR, using Gradient Boosting Regression for fusion
+
+### Submission 3 
+
+`ON/OFF:` tsfresh with hyperparameter search
+
+`Tremor:` tsfresh with hyperparameter search
+
+`Dyskinesia:` tsfresh with hyperparameter search
+
+### Submission 4 
+
+`ON/OFF:` tsfresh with per-patient tunning and using training data for stop criterion
+
+`Tremor:` tsfresh with per-patient tunning and using training data for stop criterion
+
+`Dyskinesia:` average of predictions:
+- tsfresh with per-patient tunning and using training data for stop criterion
+- i-vectors with per-patient tunning
 
 # Conclusion/Discussion
 
