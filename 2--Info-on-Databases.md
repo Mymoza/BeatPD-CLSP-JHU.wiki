@@ -30,6 +30,13 @@
 
 # CIS-PD 
 
+Contains 16 subject_id (patients) for the training set 
+
+- Gender: 11 Male, 5 Female 
+- Race: 15 White, 1 NA
+- Ethnicity: 15 Not Hispanic or Latino, 1 Unknown
+- Age average (standard deviation) : 62.8125 (10.8579)
+
 <table class="tg">
   <tr>
     <th class="tg-0pky"># of subject_id</th>
