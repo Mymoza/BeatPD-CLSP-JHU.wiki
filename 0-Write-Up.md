@@ -1,5 +1,7 @@
 # Title
 
+Team: JHU-CLSP 
+
 - Marie-Philippe Gill
 - Nanxin Chen
 - Saurabhchand Bhati
@@ -15,6 +17,8 @@ Affiliations
 
 Include 1 short sentence description of your method that can be used in a main text table.
 ```
+
+We used `tsfresh` to extract timeseries characteristics followed by xgboost with hyperparameter search to predict the on/off status, and the severity of tremor & dyskinesia.  
 
 # Background/Introduction
 
