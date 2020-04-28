@@ -37,28 +37,31 @@ Please try to address the following points:
 ```
 (suggested limit 800 words)
 
-The methods should cover a full description of your methods so a reader can reproduce them. Please cover how you processed the data, if any data was imputed or manipulated in any way (e.g., you mapped data onto pathways or combined different datasets), the underlying algorithm, any modifications to the underlying method of importance, the incorporation of outside data, and the approach to predict submitted data.
+The methods should cover a full description of your methods so a reader can reproduce them.
+Please cover how you processed the data, if any data was imputed or manipulated in any way (e.g., you mapped data onto pathways or combined different datasets), the underlying algorithm, any modifications to the underlying method of importance, the incorporation of outside data, and the approach to predict submitted data.
 
 If you submitted multiple predictions, please specify which is the difference among them (e.g. only parameters tuning or different algorithms). If needed, you can decide to write one sub-paragraph for each submission.
 ```
 
 ### Submission 1 
 
-`ON/OFF:` tsfresh
+`ON/OFF:` tsfresh 
 
 `Tremor:` tsfresh
 
 `Dyskinesia:` tsfresh
 
-### Submisssion 2 
+Manually tuning the hyperparameters one by one.
 
-With normalization I think?
+### Submisssion 2  
 
-`ON/OFF:` tsfresh
+`ON/OFF:` tsfresh with global normalization
 
-`Tremor:` tsfresh & SVR, using Gradient Boosting Regression for fusion
+`Tremor:` tsfresh with global normalization & SVR, using Gradient Boosting Regression for fusion
 
-`Dyskinesia:` tsfresh & SVR, using Gradient Boosting Regression for fusion
+`Dyskinesia:` tsfresh with global normalization & SVR, using Gradient Boosting Regression for fusion
+
+Manually tuning the hyperparameters one by one.
 
 ### Submission 3 
 
@@ -67,6 +70,13 @@ With normalization I think?
 `Tremor:` tsfresh with hyperparameter search
 
 `Dyskinesia:` tsfresh with hyperparameter search
+
+Some new features were added: 
+- FFT 
+- Features extracted from the absolute value were added (motivation was 2017 challenge paper)
+
+⬜️ TODO: Nanxin to send the list of features extracted with the package in a table, identifying the differences between the submissions 
+⬜️ TODO: Nanxin: What are the hyperparameters? 
 
 ### Submission 4 
 
@@ -83,7 +93,9 @@ With normalization I think?
 ```
 (suggested limit 200 words)
 
-This section should include a short summary and any insights gained during the algorithm. For example, which dataset was most informative? You can include future directions. You may also add some discussion on the general performance of your methodology (if you wish) and if there were pitfalls, what are they?
+This section should include a short summary and any insights gained during the algorithm.
+For example, which dataset was most informative? You can include future directions.
+You may also add some discussion on the general performance of your methodology (if you wish) and if there were pitfalls, what are they?
 ```
 
 # References 
