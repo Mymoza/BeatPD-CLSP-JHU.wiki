@@ -51,6 +51,8 @@ If you submitted multiple predictions, please specify which is the difference am
 sub-paragraph for each submission.
 ```
 
+🔴TODO: What about REAL-PD in the submissions? 
+
 ### Submission 1 
 
 `ON/OFF:` tsfresh 
