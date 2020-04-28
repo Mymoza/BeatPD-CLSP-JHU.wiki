@@ -1,5 +1,3 @@
-# Evaluation steps 
-
 The following page describes more manual ways of getting results for the different backends implemented. 
 
 This is usually run by default in `runFor.sh` files when extracting ivectors. 
