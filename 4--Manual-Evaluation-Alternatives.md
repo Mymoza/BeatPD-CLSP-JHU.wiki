@@ -2,7 +2,7 @@ The following page describes more manual ways of getting results for the differe
 
 This is usually run by default in `runFor.sh` files when extracting ivectors. 
 
-#### Automatisation to generate the results 
+## Automatisation to generate the results 
 
 🛑TODO: To update
 
@@ -10,8 +10,9 @@ To get all the results for all the combinations of `ivecDim` for every class (`o
 1. `./run_SVR_pkl_files.sh` 
 2. `./run_all_evaluation_SVR.sh`
 
-#### Manually 
-1. To create the pkl files that are going to let you get the challenge final score afterward: 
+## Manually 
+
+### 1. Create the pkl files that are going to let you get the challenge final score afterward: 
 
 - `./runSVRFold.sh $sOut $ivecDim $sDirFeats`
 - `./runKNNFold.sh $sOut $ivecDim $sDirFeats`
@@ -35,7 +36,7 @@ done
 ```
 Many examples are available on the repository in the folder `run_SVR/`. 
 
-2. If pickle files are already created and you just want to get the final score as used in the challenge (weighted MSE): 
+### 2. Get the final score as used in the challenge (weighted MSE) if pkl files are already created: 
 
 #### For KNN 
 
