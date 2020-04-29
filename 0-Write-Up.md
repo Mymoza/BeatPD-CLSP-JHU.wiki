@@ -133,6 +133,111 @@ sub-paragraph for each submission.
   </tr>
 </table>
 
+
+
+
+
+<table>
+  <tr>
+    <th>Submission</th>
+    <th><span style="font-weight:bold">Subchallenge</span></th>
+    <th><span style="font-weight:bold">Scheme</span></th>
+    <th><span style="font-weight:bold">Fusion</span></th>
+    <th>Final Score<br>on Test Folds</th>
+    <th>Ranking</th>
+  </tr>
+  <tr>
+    <td rowspan="3">1</td>
+    <td>ON/OFF</td>
+    <td>tsfresh</td>
+    <td></td>
+    <td></td>
+    <td>6/15</td>
+  </tr>
+  <tr>
+    <td>Tremor</td>
+    <td>tsfresh</td>
+    <td></td>
+    <td></td>
+    <td>9/25</td>
+  </tr>
+  <tr>
+    <td>Dyskinesia</td>
+    <td>tsfresh</td>
+    <td></td>
+    <td></td>
+    <td>8/13</td>
+  </tr>
+  <tr>
+    <td rowspan="3">2</td>
+    <td>ON/OFF</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization</span></td>
+    <td></td>
+    <td></td>
+    <td>3/27</td>
+  </tr>
+  <tr>
+    <td>Tremor</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization + SVR</span></td>
+    <td><span style="font-weight:400;font-style:normal">Gradient Boosting Regression</span></td>
+    <td></td>
+    <td>9/25</td>
+  </tr>
+  <tr>
+    <td>Dyskinesia</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization + SVR</span></td>
+    <td><span style="font-weight:400;font-style:normal">Gradient Boosting Regression</span></td>
+    <td></td>
+    <td>8/25</td>
+  </tr>
+  <tr>
+    <td rowspan="3">3</td>
+    <td>ON/OFF</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
+    <td></td>
+    <td></td>
+    <td>4/29</td>
+  </tr>
+  <tr>
+    <td>Tremor</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
+    <td></td>
+    <td></td>
+    <td>2/27</td>
+  </tr>
+  <tr>
+    <td>Dyskinesia</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
+    <td></td>
+    <td></td>
+    <td>3/27</td>
+  </tr>
+  <tr>
+    <td rowspan="3">4</td>
+    <td>ON/OFF</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span></td>
+    <td></td>
+    <td></td>
+    <td>4/34</td>
+  </tr>
+  <tr>
+    <td>Tremor</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span></td>
+    <td></td>
+    <td></td>
+    <td>5/33</td>
+  </tr>
+  <tr>
+    <td>Dyskinesia</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span><br><span style="font-weight:400;font-style:normal"> + i-vectors with SVR per-patient tunning</span></td>
+    <td><span style="font-weight:400;font-style:normal">average of predictions</span></td>
+    <td></td>
+    <td>3/32</td>
+  </tr>
+</table>
+
+
+
 ### Submission 1 
 
 `ON/OFF:` tsfresh 
