@@ -85,7 +85,8 @@ Some new features were added:
 - FFT 
 - Features extracted from the absolute value were added (motivation was 2017 challenge paper)
 
-⬜️ TODO: Nanxin to send the list of features extracted with the package in a table, identifying the differences between the submissions 
+⬜️ TODO: Nanxin to send the list of features extracted with the package in a table, identifying the differences between the submissions
+ 
 ⬜️ TODO: Nanxin: What are the hyperparameters? 
 
 ### Submission 4 
@@ -97,6 +98,24 @@ Some new features were added:
 `Dyskinesia:` average of predictions:
 - tsfresh with per-patient tunning and using training data for stop criterion
 - i-vectors with SVR per-patient tunning
+
+The SVR Per-Patient tuning predictions are made by training one SVR per subject. However, the hyperparameters for the SVR are tuned for each subject individually, so they have different values for the `C` parameter of the SVR and also a different number of components when PCA is performed.
+
+To find which configuration is the best for each subject, we compute the weighted final score(*) over the 5 folds for each subject. Then, we choose the configuration that has the lowest weighted final score as the best configuration. 
+
+|            	| PCA<br>Nb of components 	| SVR<br>C 	| Weighted Final Score<br>over the 5 folds 	|
+|------------	|:-----------------------:	|:--------:	|:----------------------------------------:	|
+| 1004     	|          450               	|     0.002     	|     1.1469489658686098                                     	|
+| 1007     	|           100              	|     0.002     	|         0.09115239389591206 |
+| 1019 	|                 400        	        |       0.2   	|                 0.686931370820251	|
+| 1023     	|           300              	|     0.2     	|         0.8462093717280431 |
+| 1034     	|           100              	|     20.0     	|         0.7961188257851409 |
+| 1038     	|           450              	|     0.002     	|         0.3530848340426855 |
+| 1039     	|           450              	|     0.2     	|         0.3826339325882311 |
+| 1043     	|           300              	|     0.2     	|         0.5525085362997469 |
+| 1044     	|           50              	|     0.002     	|         0.09694768640213237 |
+| 1048     	|           650              	|     0.2     	|         0.4505302952804157 |
+| 1049     	|           250              	|     0.2     	|         0.4001809543831368 |
 
 dysk_orig_auto60_400fl, ivec 650, 
 ```
@@ -125,6 +144,9 @@ You may also add some discussion on the general performance of your methodology 
 ```
 
 # References 
+
+1. Christ, M., Braun, N., Neuffer, J., & Kempa-Liehr, A. W. (2018). Time series feature extraction on basis of scalable hypothesis tests (tsfresh–a python package). Neurocomputing, 307, 72-77. 
+
 
 # Authors Statement
 
