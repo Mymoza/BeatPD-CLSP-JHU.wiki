@@ -110,6 +110,8 @@ The SVR Per-Patient tuning predictions are made by training one SVR per subject.
 
 To find which configuration is the best for each subject, we compute the weighted final score(*) over the 5 folds for each subject. Then, we choose the configuration that has the lowest weighted final score as the best configuration. 
 
+Initially, we made some experiments with different kernels and epsilon values, but the best results were obtained with a linear kernel and an epsilon of 0.1, so these values are constant in the results reported in the table. The gamma was also set at auto. 
+
 |            	| PCA<br>Nb of components 	| SVR<br>C 	| Weighted Final Score<br>over the 5 folds 	|
 |------------	|:-----------------------:	|:--------:	|:----------------------------------------:	|
 | 1004     	|          450               	|     0.002     	|     1.1469489658686098                                     	|
