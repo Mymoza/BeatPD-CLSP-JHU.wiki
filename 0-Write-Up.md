@@ -40,7 +40,7 @@ tsfresh + xgboost
 inactivity removal because straight lines 
 
 SVR - regression 
-SVR - per patient motivation is MSE fluctuates a lot per patient, labels are very subjective 
+SVR - per patient motivation is MSE fluctuates a lot per patient, labels are very subjective, 
 
 # Methods
 
@@ -173,6 +173,8 @@ Manually tuning the hyperparameters one by one.
 
 REAL-PD : Used hyperparameters from CIS-PD.
 
+🟡TODO Nanxin: What was the exact hyperparameters chosen here? 
+
 ### Submission 2  
 
 `ON/OFF:` tsfresh with global normalization
@@ -182,6 +184,8 @@ REAL-PD : Used hyperparameters from CIS-PD.
 `Dyskinesia:` tsfresh with global normalization & SVR, using Gradient Boosting Regression for fusion
 
 Manually tuning the hyperparameters one by one.
+
+🟡TODO Nanxin: What was the exact hyperparameters chosen here? 
 
 🟡TODO: What is global normalization? 
 
@@ -207,9 +211,57 @@ REAL-PD : We used the files from submission 2. So if you changed the hyperparame
 
 🟡TODO: Nanxin to send the list of features extracted with the package in a table, identifying the differences between the submissions
  
-🟡TODO: Nanxin: What are the hyperparameters? 
-
-🟡TODO: What is the range of hyperparameters we searched? 
+<table>
+  <tr>
+    <th colspan="2"><span style="font-weight:400;font-style:normal">Hyperparameters</span></th>
+    <th>Values</th>
+  </tr>
+  <tr>
+    <td colspan="2">objective</td>
+    <td>reg:squarederror</td>
+  </tr>
+  <tr>
+    <td colspan="2">silent</td>
+    <td>False</td>
+  </tr>
+  <tr>
+    <td colspan="2">max_depth</td>
+    <td>2, 3, 4, 5, 6</td>
+  </tr>
+  <tr>
+    <td colspan="2">learning_rate</td>
+    <td>0.001, 0.01, 0.05, 0.1, 0.2, 0.3</td>
+  </tr>
+  <tr>
+    <td colspan="2">subsample</td>
+    <td>0.5, 0.6, 0.7, 0.8, 0.9, 1.0</td>
+  </tr>
+  <tr>
+    <td colspan="2">colsample_bytree</td>
+    <td>0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0</td>
+  </tr>
+  <tr>
+    <td colspan="2">colsample_bylevel</td>
+    <td>0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0</td>
+  </tr>
+  <tr>
+    <td colspan="2">min_child_weight</td>
+    <td>0.5, 1.0, 3.0, 5.0, 7.0, 10.0</td>
+  </tr>
+  <tr>
+    <td colspan="2">gamma</td>
+    <td>0, 0.25, 0.5, 1.0</td>
+  </tr>
+  <tr>
+    <td colspan="2">reg_lambda</td>
+    <td>0.1, 1.0, 5.0, 10.0, 50.0, 100.0</td>
+  </tr>
+  <tr>
+    <td colspan="2">n_estimators</td>
+    <td>50, 100, 500, 1000</td>
+  </tr>
+</table>
+* Table ?: Hyperparameters for the xgboost* 
 
 ### Submission 4 
 
