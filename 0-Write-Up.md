@@ -35,6 +35,13 @@ Please try to address the following points:
 - Where there any novel approaches taken in regards to feature selection, data imputation, ranking, etc?
 ```
 
+tsfresh + xgboost 
+
+inactivity removal because straight lines 
+
+SVR - regression 
+SVR - per patient motivation is MSE fluctuates a lot per patient 
+
 # Methods
 
 ```
