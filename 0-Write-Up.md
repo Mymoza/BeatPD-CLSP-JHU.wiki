@@ -60,6 +60,79 @@ sub-paragraph for each submission.
 
 🔴TODO: What about REAL-PD in the submissions? 
 
+<table>
+  <tr>
+    <th>Submission</th>
+    <th><span style="font-weight:bold">Subchallenge</span></th>
+    <th><span style="font-weight:bold">Scheme</span></th>
+    <th><span style="font-weight:bold">Fusion</span></th>
+  </tr>
+  <tr>
+    <td rowspan="3">1</td>
+    <td>ON/OFF</td>
+    <td>tsfresh</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Tremor</td>
+    <td>tsfresh</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Dyskinesia</td>
+    <td>tsfresh</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="3">2</td>
+    <td>ON/OFF</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization</span></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Tremor</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization + SVR</span></td>
+    <td><span style="font-weight:400;font-style:normal">Gradient Boosting Regression</span></td>
+  </tr>
+  <tr>
+    <td>Dyskinesia</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization + SVR</span></td>
+    <td><span style="font-weight:400;font-style:normal">Gradient Boosting Regression</span></td>
+  </tr>
+  <tr>
+    <td rowspan="3">3</td>
+    <td>ON/OFF</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Tremor</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Dyskinesia</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="3">4</td>
+    <td>ON/OFF</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Tremor</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Dyskinesia</td>
+    <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span><br><span style="font-weight:400;font-style:normal"> + i-vectors with SVR per-patient tunning</span></td>
+    <td><span style="font-weight:400;font-style:normal">average of predictions</span></td>
+  </tr>
+</table>
+
 ### Submission 1 
 
 `ON/OFF:` tsfresh 
@@ -98,7 +171,9 @@ Some new features were added:
 
 ### Submission 4 
 
+[[/images/submission4-pipeline.png|Pipeline for dyskinesia in the 4th submission]]
 
+*Fig ?: Pipeline of the 4th submission for dyskinesia. The ON/OFF and tremor subchallenges only consisted of the lower branch (tsfresh + xgboost) and no fusion was performed.*
 
 `ON/OFF:` tsfresh with per-patient tunning and using training data for stop criterion
 
