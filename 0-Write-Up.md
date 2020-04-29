@@ -248,7 +248,9 @@ sub-paragraph for each submission.
 
 Manually tuning the hyperparameters one by one.
 
-### Submisssion 2  
+REAL-PD : USed hyperparameters from CIS-PD.
+
+### Submission 2  
 
 `ON/OFF:` tsfresh with global normalization
 
@@ -262,7 +264,11 @@ Manually tuning the hyperparameters one by one.
 
 🟡TODO: What is gradient boosting regression for fusion? any parameters? 
 
-### Submission 3 
+For the first two submissions, we found the best hyperparameters with CIS-PD database and we used the same ones for REAL-PD. 
+
+REAL-PD : We used the same hyperparameters as CIS-PD again. Did not do global normalization like we did on CIS-PD. 
+
+### Submission 3 - April 8th
 
 `ON/OFF:` tsfresh with hyperparameter search
 
@@ -274,6 +280,8 @@ Some new features were added:
 - FFT 
 - Features extracted from the absolute value were added (motivation was 2017 challenge paper)
 
+REAL-PD : We used the files from submission 2. So if you changed the hyperparameters of REAL-PD with the new hyperparameters from CIS-PD submission 3, the same exact label was obtained for all "utterances" of a subjectid. Weird??? We used the hyperparameters from submission 2 but you still used the features added at this stage.
+
 🟡TODO: Nanxin to send the list of features extracted with the package in a table, identifying the differences between the submissions
  
 🟡TODO: Nanxin: What are the hyperparameters? 
@@ -281,6 +289,8 @@ Some new features were added:
 🟡TODO: What is the range of hyperparameters we searched? 
 
 ### Submission 4 
+
+REAL-PD : We did gridsearch and global normalization. 
 
 [[/images/submission4-pipeline.png|Pipeline for dyskinesia in the 4th submission]]
 
