@@ -406,4 +406,10 @@ You may also add some discussion on the general performance of your methodology 
 
 # Authors Statement
 
-Please list all author’s contributions
+`Please list all author’s contributions`
+
+- Marie-Philippe Gill: Data preparation, SVR experiments, write-up, GitHub 
+- Nanxin Chen: tsfresh 
+- Saurabhchand Bhati: AutoEncoder, LSTM experiments 
+- Sonal Joshi: activity detection
+- Laureano Moro-Velazquez: MFCC, ivectors, supervision 
