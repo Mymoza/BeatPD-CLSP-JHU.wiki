@@ -66,83 +66,6 @@ sub-paragraph for each submission.
     <th><span style="font-weight:bold">Subchallenge</span></th>
     <th><span style="font-weight:bold">Scheme</span></th>
     <th><span style="font-weight:bold">Fusion</span></th>
-  </tr>
-  <tr>
-    <td rowspan="3">1</td>
-    <td>ON/OFF</td>
-    <td>tsfresh</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Tremor</td>
-    <td>tsfresh</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Dyskinesia</td>
-    <td>tsfresh</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td rowspan="3">2</td>
-    <td>ON/OFF</td>
-    <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization</span></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Tremor</td>
-    <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization + SVR</span></td>
-    <td><span style="font-weight:400;font-style:normal">Gradient Boosting Regression</span></td>
-  </tr>
-  <tr>
-    <td>Dyskinesia</td>
-    <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization + SVR</span></td>
-    <td><span style="font-weight:400;font-style:normal">Gradient Boosting Regression</span></td>
-  </tr>
-  <tr>
-    <td rowspan="3">3</td>
-    <td>ON/OFF</td>
-    <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Tremor</td>
-    <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Dyskinesia</td>
-    <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td rowspan="3">4</td>
-    <td>ON/OFF</td>
-    <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Tremor</td>
-    <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>Dyskinesia</td>
-    <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span><br><span style="font-weight:400;font-style:normal"> + i-vectors with SVR per-patient tunning</span></td>
-    <td><span style="font-weight:400;font-style:normal">average of predictions</span></td>
-  </tr>
-</table>
-
-
-
-
-
-<table>
-  <tr>
-    <th>Submission</th>
-    <th><span style="font-weight:bold">Subchallenge</span></th>
-    <th><span style="font-weight:bold">Scheme</span></th>
-    <th><span style="font-weight:bold">Fusion</span></th>
     <th>Final Score<br>on Test Folds</th>
     <th>Ranking</th>
   </tr>
@@ -248,7 +171,7 @@ sub-paragraph for each submission.
 
 Manually tuning the hyperparameters one by one.
 
-REAL-PD : USed hyperparameters from CIS-PD.
+REAL-PD : Used hyperparameters from CIS-PD.
 
 ### Submission 2  
 
@@ -290,8 +213,6 @@ REAL-PD : We used the files from submission 2. So if you changed the hyperparame
 
 ### Submission 4 
 
-REAL-PD : We did gridsearch and global normalization. 
-
 [[/images/submission4-pipeline.png|Pipeline for dyskinesia in the 4th submission]]
 
 *Fig ?: Pipeline of the 4th submission for dyskinesia. The ON/OFF and tremor subchallenges only consisted of the lower branch (tsfresh + xgboost) and no fusion was performed.*
@@ -304,7 +225,62 @@ REAL-PD : We did gridsearch and global normalization.
 - tsfresh with per-patient tunning and using training data for stop criterion
 - i-vectors with SVR per-patient tunning
 
-The SVR Per-Patient tuning predictions are made by training one SVR per subject. However, the hyperparameters for the SVR are tuned for each subject individually, so they have different values for the `C` parameter of the SVR and also a different number of components when PCA is performed.
+The ivector used for this 4th submission was extracted/trained(🧐?) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table (🙋‍♀️ref), but these provided the best results.
+
+🧐QUESTION: Not sure if "Hyperparameters is a good word as I'm also talking about data?" 
+
+<table>
+  <tr>
+    <th></th>
+    <th colspan="2"><span style="font-weight:400;font-style:normal">Hyperparameters</span></th>
+    <th>Values</th>
+  </tr>
+  <tr>
+    <td>Input</td>
+    <td colspan="2">Data</td>
+    <td>Original training data, original training data + inactivity removed<br></td>
+  </tr>
+  <tr>
+    <td>ivector</td>
+    <td colspan="2"><span style="font-weight:400;font-style:normal">Dimension</span></td>
+    <td>350, 400, 450, 500, 550, 600, 650, 700</td>
+  </tr>
+  <tr>
+    <td rowspan="2">Autoencoder</td>
+    <td colspan="2"><span style="font-weight:400;font-style:normal">Nb features</span></td>
+    <td>30, 60</td>
+  </tr>
+  <tr>
+    <td colspan="2">Framelength</td>
+    <td>240, 320, 400, 480</td>
+  </tr>
+  <tr>
+    <td rowspan="5">SVR</td>
+    <td><span style="font-weight:400;font-style:normal">PCA</span></td>
+    <td>Nb Components</td>
+    <td>350, 400, 450, 500, 550, 600, 650, 700</td>
+  </tr>
+  <tr>
+    <td colspan="2">Kernel</td>
+    <td>linear</td>
+  </tr>
+  <tr>
+    <td colspan="2"><span style="font-weight:400;font-style:normal">Epsilon</span></td>
+    <td>0.1</td>
+  </tr>
+  <tr>
+    <td colspan="2">C</td>
+    <td>2E-13, 2E-11, 2E-9, 2E-7, 2E-5, 2E-3, 2E-1, 2E1 </td>
+  </tr>
+  <tr>
+    <td colspan="2">Gamma</td>
+    <td>auto</td>
+  </tr>
+</table>
+*Different hyperparameters tried*
+
+
+The SVR Per-Patient tuning predictions are made by training one SVR per subject. However, the hyperparameters for the SVR are tuned for each subject individually, so they have different values for the `C` parameter of the SVR and also a different number of components when PCA is performed. 
 
 To find which configuration is the best for each subject, we compute the weighted final score(*) over the 5 folds for each subject. Then, we choose the configuration that has the lowest weighted final score as the best configuration. 
 
@@ -324,8 +300,9 @@ Initially, we made some experiments with different kernels and epsilon values, b
 | 1048     	|           650              	|     0.2     	|         0.4505302952804157 |
 | 1049     	|           250              	|     0.2     	|         0.4001809543831368 |
 
-dysk_orig_auto60_400fl, ivec 650, 
 
+
+REAL-PD : We did gridsearch and global normalization. 
 
 <table>
   <tr>
