@@ -129,6 +129,78 @@ Initially, we made some experiments with different kernels and epsilon values, b
 dysk_orig_auto60_400fl, ivec 650, 
 
 
+<table>
+  <tr>
+    <th></th>
+    <th><span style="font-weight:bold">Submission</span></th>
+    <th>Train Final Score</th>
+    <th><span style="font-weight:bold">Test Final Score</span></th>
+  </tr>
+  <tr>
+    <td rowspan="4">On/Off</td>
+    <td>1</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="4">Tremor</td>
+    <td>1</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td rowspan="4">Dyskinesia</td>
+    <td>1</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
+
 # Conclusion/Discussion
 
 ```
