@@ -258,6 +258,10 @@ Manually tuning the hyperparameters one by one.
 
 Manually tuning the hyperparameters one by one.
 
+🟡TODO: What is global normalization? 
+
+🟡TODO: What is gradient boosting regression for fusion? any parameters? 
+
 ### Submission 3 
 
 `ON/OFF:` tsfresh with hyperparameter search
@@ -270,9 +274,11 @@ Some new features were added:
 - FFT 
 - Features extracted from the absolute value were added (motivation was 2017 challenge paper)
 
-⬜️ TODO: Nanxin to send the list of features extracted with the package in a table, identifying the differences between the submissions
+🟡TODO: Nanxin to send the list of features extracted with the package in a table, identifying the differences between the submissions
  
-⬜️ TODO: Nanxin: What are the hyperparameters? 
+🟡TODO: Nanxin: What are the hyperparameters? 
+
+🟡TODO: What is the range of hyperparameters we searched? 
 
 ### Submission 4 
 
