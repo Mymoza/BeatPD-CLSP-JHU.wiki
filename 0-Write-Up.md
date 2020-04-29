@@ -40,7 +40,7 @@ tsfresh + xgboost
 inactivity removal because straight lines 
 
 SVR - regression 
-SVR - per patient motivation is MSE fluctuates a lot per patient 
+SVR - per patient motivation is MSE fluctuates a lot per patient, labels are very subjective 
 
 # Methods
 
