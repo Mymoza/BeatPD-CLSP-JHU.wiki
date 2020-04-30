@@ -183,12 +183,6 @@ For all the submissions, we focused our work on the CIS-PD database.
 
 ### Submission 1 
 
-`ON/OFF:` tsfresh 
-
-`Tremor:` tsfresh
-
-`Dyskinesia:` tsfresh
-
 For the first submission, `tsfresh` was used to submit the predictions for all the subchallenges. The hyperparameters were tuned manually. The best hyperparameters chosen for that submission are shown in table ?. 
 
 For the REAL-PD database, the hyperparameters used are the ones we found that worked best on CIS-PD.
@@ -209,24 +203,17 @@ For the REAL-PD database, the hyperparameters used are the ones we found that wo
 
 ### Submission 2  
 
-`ON/OFF:` tsfresh with global normalization
+For the second submission, we added global normalization for all subchallenges. For tremor and dyskinesia, a fusion of the predictions from tsfresh + xgboost and SVR were made using gradient boosting regression. Figure ? and ? respectively show the pipeline for tremor and dyskinesia. 
 
-`Tremor:` tsfresh with global normalization & SVR, using Gradient Boosting Regression for fusion
+The parameters used are the same as for the first submission, and they are shown in table ?.
 
 [[/images/submission4-pipeline-sub2-tremor.png|Pipeline for tremor in the 2nd submission]]
 
 *Figure ?: Pipeline for tremor in the 2nd submission*
 
-`Dyskinesia:` tsfresh with global normalization & SVR, using Gradient Boosting Regression for fusion
-
-Manually tuning the hyperparameters one by one.
-
 [[/images/submission4-pipeline-sub2-dysk.png|Pipeline for dyskinesia in the 2nd submission]]
 
 *Figure ?: Pipeline for dyskinesia in the 2nd submission*
-
-
-🟡TODO Nanxin: What was the exact hyperparameters chosen here? 
 
 🟡TODO: What is global normalization? 
 
@@ -234,7 +221,7 @@ Manually tuning the hyperparameters one by one.
 
 For the first two submissions, we found the best hyperparameters with CIS-PD database and we used the same ones for REAL-PD. 
 
-REAL-PD : We used the same hyperparameters as CIS-PD again. Did not do global normalization like we did on CIS-PD. 
+For the REAL-PD database, we used the same hyperparameters. However, global normalization was nor performed like it was the case for CIS-PD in this second submission. 
 
 ### Submission 3 - April 8th
 
