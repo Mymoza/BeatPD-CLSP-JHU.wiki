@@ -280,6 +280,9 @@ REAL-PD : We used the files from submission 2. So if you changed the hyperparame
 
 *Fig ?: Pipeline of the 4th submission for dyskinesia. The ON/OFF and tremor subchallenges only consisted of the lower branch (tsfresh + xgboost) and no fusion was performed.*
 
+[[/images/submission4-pipeline-sub4-onoff-tremor.png|Pipeline for dyskinesia in the 4th submission]]
+
+
 `ON/OFF:` tsfresh with per-patient tunning and using training data for stop criterion
 
 `Tremor:` tsfresh with per-patient tunning and using training data for stop criterion
