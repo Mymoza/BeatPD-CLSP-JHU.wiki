@@ -58,6 +58,13 @@ If you submitted multiple predictions, please specify which is the difference am
 sub-paragraph for each submission.
 ```
 
+| Submission  | Series | Features
+| ------------- | ------------- |  ---------- |
+| 1  | x, y, z  | numpy(mean,max,min,std,var,ptp,percentile(10,20,30,40,50,60,70,80,90)), <br>scipy(skew,kurtosis,kstat(1,2,3,4), <br>moment(1,2,3,4),<br>tsfresh
+| 2  | x, y, z  | +tsfresh(fft(2,3))
+| 3  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
+| 4  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
+
 🔴TODO: What about REAL-PD in the submissions? 
 
 <table>
@@ -159,7 +166,9 @@ sub-paragraph for each submission.
   </tr>
 </table>
 
+*Table ?: Summary of all the experiments for the 4 intermediate rounds of submission.* 
 
+For all the submissions, we focused our work on the CIS-PD database. 
 
 ### Submission 1 
 
@@ -261,7 +270,7 @@ REAL-PD : We used the files from submission 2. So if you changed the hyperparame
     <td>50, 100, 500, 1000</td>
   </tr>
 </table>
-* Table ?: Hyperparameters for the xgboost* 
+*Table ?: Gridsearch performed for the hyperparameters of the xgboost* 
 
 ### Submission 4 
 
@@ -329,7 +338,8 @@ The ivector used for this 4th submission was extracted/trained(🧐?) on trainin
     <td>auto</td>
   </tr>
 </table>
-*Different hyperparameters tried*
+
+*Table ?: Gridsearch performed on the hyperparameters for the i-vector and SVR*
 
 
 The SVR Per-Patient tuning predictions are made by training one SVR per subject. However, the hyperparameters for the SVR are tuned for each subject individually, so they have different values for the `C` parameter of the SVR and also a different number of components when PCA is performed. 
