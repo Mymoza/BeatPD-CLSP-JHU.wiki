@@ -61,8 +61,8 @@ sub-paragraph for each submission.
 | Submission  | Series | Features
 | ------------- | ------------- |  ---------- |
 | 1  | x, y, z  | numpy(mean,max,min,std,var,ptp,percentile(10,20,30,40,50,60,70,80,90)), <br>scipy(skew,kurtosis,kstat(1,2,3,4), <br>moment(1,2,3,4),<br>tsfresh
-| 2  | x, y, z  | +tsfresh(fft(2,3))
-| 3  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
+| 2  | x, y, z  | 
+| 3  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)| +tsfresh(fft(4-34))
 | 4  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
 
 🔴TODO: What about REAL-PD in the submissions? 
