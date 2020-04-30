@@ -170,6 +170,14 @@ sub-paragraph for each submission.
 
 *Table ?: Summary of all the experiments for the 4 intermediate rounds of submission.* 
 
+[[/images/features-diagram.png|Different features used]]
+
+*Figure ?: Different features we experimented with.*
+
+For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
+
+For the SVR, the best results were obtained on original data and inactivity removed for ON/OFF and tremor, but dyskinesia was obtaining better results with just original data where inactivity was not removed. 
+
 For all the submissions, we focused our work on the CIS-PD database. 
 
 ### Submission 1 
@@ -186,15 +194,37 @@ REAL-PD : Used hyperparameters from CIS-PD.
 
 🟡TODO Nanxin: What was the exact hyperparameters chosen here? 
 
+| Hyperparameters  	| Values           	|
+|------------------	|------------------	|
+| objective        	| reg:squarederror 	|
+| max_depth        	| 3                	|
+| learning_rate    	| 0.05             	|
+| subsample        	| 0.8              	|
+| colsample_bytree 	| 0.9              	|
+| min_child_weight 	| 1                	|
+| nthread          	| 12               	|
+| random_state     	| 42               	|
+
+*Table ?: Manual hyperparameters chosen for submission 1 & 2.*
+
 ### Submission 2  
 
 `ON/OFF:` tsfresh with global normalization
 
 `Tremor:` tsfresh with global normalization & SVR, using Gradient Boosting Regression for fusion
 
+[[/images/submission4-pipeline-sub2-tremor.png|Pipeline for tremor in the 2nd submission]]
+
+*Figure ?: Pipeline for tremor in the 2nd submission*
+
 `Dyskinesia:` tsfresh with global normalization & SVR, using Gradient Boosting Regression for fusion
 
 Manually tuning the hyperparameters one by one.
+
+[[/images/submission4-pipeline-sub2-dysk.png|Pipeline for dyskinesia in the 2nd submission]]
+
+*Figure ?: Pipeline for dyskinesia in the 2nd submission*
+
 
 🟡TODO Nanxin: What was the exact hyperparameters chosen here? 
 
@@ -276,12 +306,9 @@ REAL-PD : We used the files from submission 2. So if you changed the hyperparame
 
 ### Submission 4 
 
-[[/images/submission4-pipeline-sub4-dysk.png|Pipeline for dyskinesia in the 4th submission]]
-
-*Fig ?: Pipeline of the 4th submission for dyskinesia. The ON/OFF and tremor subchallenges only consisted of the lower branch (tsfresh + xgboost) and no fusion was performed.*
-
 [[/images/submission4-pipeline-sub4-onoff-tremor.png|Pipeline for dyskinesia in the 4th submission]]
 
+*Figure ?: Pipeline of the 4th submission for ON/OFF and tremor.*
 
 `ON/OFF:` tsfresh with per-patient tunning and using training data for stop criterion
 
@@ -290,6 +317,10 @@ REAL-PD : We used the files from submission 2. So if you changed the hyperparame
 `Dyskinesia:` average of predictions:
 - tsfresh with per-patient tunning and using training data for stop criterion
 - i-vectors with SVR per-patient tunning
+
+[[/images/submission4-pipeline-sub4-dysk.png|Pipeline for dyskinesia in the 4th submission]]
+
+*Fig ?: Pipeline of the 4th submission for dyskinesia.*
 
 The ivector used for this 4th submission was extracted/trained(🧐?) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table (🙋‍♀️ref), but these provided the best results.
 
