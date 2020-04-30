@@ -65,6 +65,8 @@ sub-paragraph for each submission.
 | 3  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)| +tsfresh(fft(4-34))
 | 4  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
 
+*Table ?: Features used for CIS-PD for the different submissions*
+
 🔴TODO: What about REAL-PD in the submissions? 
 
 <table>
