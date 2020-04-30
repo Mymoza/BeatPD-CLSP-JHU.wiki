@@ -171,9 +171,9 @@ sub-paragraph for each submission.
 
 *Table ?: Features used for CIS-PD for the different submissions*
 
-[[/images/features-diagram.png|Different features used]]
+[[/images/features-diagram.png|Different input data used]]
 
-*Figure ?: Different features we experimented with.*
+*Figure ?: Different data we used as input.*
 
 For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
 
