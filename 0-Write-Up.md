@@ -276,7 +276,7 @@ REAL-PD : We used the files from submission 2. So if you changed the hyperparame
 
 ### Submission 4 
 
-[[/images/submission4-pipeline.png|Pipeline for dyskinesia in the 4th submission]]
+[[/images/submission4-pipeline-sub4-dysk.png|Pipeline for dyskinesia in the 4th submission]]
 
 *Fig ?: Pipeline of the 4th submission for dyskinesia. The ON/OFF and tremor subchallenges only consisted of the lower branch (tsfresh + xgboost) and no fusion was performed.*
 
