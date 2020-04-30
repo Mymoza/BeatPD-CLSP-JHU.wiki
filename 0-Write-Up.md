@@ -58,15 +58,6 @@ If you submitted multiple predictions, please specify which is the difference am
 sub-paragraph for each submission.
 ```
 
-| Submission  | Series | Features
-| ------------- | ------------- |  ---------- |
-| 1  | x, y, z  | numpy(mean,max,min,std,var,ptp,percentile(10,20,30,40,50,60,70,80,90)), <br>scipy(skew,kurtosis,kstat(1,2,3,4), <br>moment(1,2,3,4),<br>tsfresh
-| 2  | x, y, z  | 
-| 3  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)| +tsfresh(fft(4-34))
-| 4  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
-
-*Table ?: Features used for CIS-PD for the different submissions*
-
 🔴TODO: What about REAL-PD in the submissions? 
 
 <table>
@@ -170,6 +161,16 @@ sub-paragraph for each submission.
 
 *Table ?: Summary of all the experiments for the 4 intermediate rounds of submission.* 
 
+
+| Submission  | Series | Features
+| ------------- | ------------- |  ---------- |
+| 1  | x, y, z  | numpy(mean,max,min,std,var,ptp,percentile(10,20,30,40,50,60,70,80,90)), <br>scipy(skew,kurtosis,kstat(1,2,3,4), <br>moment(1,2,3,4),<br>tsfresh
+| 2  | x, y, z  | 
+| 3  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)| +tsfresh(fft(4-34))
+| 4  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
+
+*Table ?: Features used for CIS-PD for the different submissions*
+
 [[/images/features-diagram.png|Different features used]]
 
 *Figure ?: Different features we experimented with.*
@@ -188,11 +189,10 @@ For all the submissions, we focused our work on the CIS-PD database.
 
 `Dyskinesia:` tsfresh
 
-Manually tuning the hyperparameters one by one.
+For the first submission, `tsfresh` was used to submit the predictions for all the subchallenges. The hyperparameters were tuned manually. The best hyperparameters chosen for that submission are shown in table ?. 
 
-REAL-PD : Used hyperparameters from CIS-PD.
+For the REAL-PD database, the hyperparameters used are the ones we found that worked best on CIS-PD.
 
-🟡TODO Nanxin: What was the exact hyperparameters chosen here? 
 
 | Hyperparameters  	| Values           	|
 |------------------	|------------------	|
