@@ -35,10 +35,8 @@ Please try to address the following points:
 - Where there any novel approaches taken in regards to feature selection, data imputation, ranking, etc?
 ```
 
+For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost, and the second approach is using a SVRs in a couple of ways. 
 
-tsfresh + xgboost 
-
-inactivity removal because straight lines 
 
 We decided to work with a Support Vector Regressor (SVR) to perform regression. 
 
@@ -69,6 +67,14 @@ sub-paragraph for each submission.
 [[/images/features-diagram.png|Different input data used]]
 
 *Figure ?: Different data we used as input.*
+
+🟡TODO: I don't remember why we had to apply high pass filter to remove inactivity? I know without it we couldn't detect inactivity. Probably because it wasn't around 0 obviously but why... 
+
+🟡TODO: Consequences in general of a signal not centered at 0? 
+
+When we received the data and plotted it in a graph, it was obvious that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, the signal wasn't centered around zero. Those inactive lines could be higher than 0, so a high pass filter was applied to correct it. It was then possible to detect inactivity and remove it.
+
+To remove inactivity, we ⚠️ write how we did it !!!!!!
 
 For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
 
@@ -492,10 +498,16 @@ For example, which dataset was most informative? You can include future directio
 You may also add some discussion on the general performance of your methodology (if you wish) and if there were pitfalls, what are they?
 ```
 
+Future work : 
+- Try FAST AI to extract time series features : https://ai-fast-track.github.io/timeseries/ 
+- Fine tuning on REAL-PD data directly? 
+- Balacing the kfolds well? 
+
 # References 
 
 1. Christ, M., Braun, N., Neuffer, J., & Kempa-Liehr, A. W. (2018). Time series feature extraction on basis of scalable hypothesis tests (tsfresh–a python package). Neurocomputing, 307, 72-77. 
 
+2. Wang, J., Song, X., & Farahi, A. Parkinson’s Disease Digital Biomarker DREAM Challenge. [Paper](https://www.biorxiv.org/content/10.1101/2020.01.13.904722v2.full) - [Challenge website](http://dreamchallenges.org/project/parkinsons-disease-digital-biomarker-dream-challenge/) - [Poster](http://midwestbigdatahub.org/wp-content/uploads/2017/09/Parkinson-DREAM-challenge-Poster.pdf).
 
 # Authors Statement
 
