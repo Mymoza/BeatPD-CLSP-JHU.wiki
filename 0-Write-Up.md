@@ -68,13 +68,18 @@ sub-paragraph for each submission.
 
 *Figure ?: Different data we used as input.*
 
-🟡TODO: I don't remember why we had to apply high pass filter to remove inactivity? I know without it we couldn't detect inactivity. Probably because it wasn't around 0 obviously but why... 
+🟡TODO: I don't remember why we had to apply a high pass filter to remove inactivity? I know without it we couldn't detect inactivity. Probably because it wasn't around 0 obviously but why... 
 
 🟡TODO: Consequences in general of a signal not centered at 0? 
 
 When we received the data and plotted it in a graph, it was obvious that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, the signal wasn't centered around zero. Those inactive lines could be higher than 0, so a high pass filter was applied to correct it. It was then possible to detect inactivity and remove it.
 
-To remove inactivity, we ⚠️ write how we did it !!!!!!
+To identify and remove inactivity, there are two conditions:
+
+- A value needs to be lower than the energy threshold. If `energy_threshold = 10`, then the threshold for each axis will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold. 
+
+- The second condition, called `duration_threshold`, represents the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
+
 
 For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
 
@@ -262,7 +267,7 @@ Some new features were added:
 🟡TODO: Add reference to that paper that was doing the absolute value thing 
 
 For the REAL-PD database, the same prediction CSV file as submission 2 was used. One pitfall we encountered at this stage is that if we used the best set of hyperparameters found on the CIS-PD database, the exact same label was obtained for all the measurement ids of a subject, so that forced us to reuse the hyperparameters from submission 1 and 2. However, the new features were added.
- 
+
 <table>
   <tr>
     <th colspan="2"><span style="font-weight:400;font-style:normal">Hyperparameters</span></th>
@@ -270,51 +275,52 @@ For the REAL-PD database, the same prediction CSV file as submission 2 was used.
   </tr>
   <tr>
     <td colspan="2">objective</td>
-    <td>reg:squarederror</td>
+    <td><b>reg:squarederror</b></td>
   </tr>
   <tr>
     <td colspan="2">silent</td>
-    <td>False</td>
+    <td><b>False</b></td>
   </tr>
   <tr>
     <td colspan="2">max_depth</td>
-    <td>2, 3, 4, 5, 6</td>
+    <td><b>2</b>, 3, 4, 5, 6</td>
   </tr>
   <tr>
     <td colspan="2">learning_rate</td>
-    <td>0.001, 0.01, 0.05, 0.1, 0.2, 0.3</td>
+    <td>0.001, 0.01, 0.05, 0.1, 0.2, <b>0.3</b></td>
   </tr>
   <tr>
     <td colspan="2">subsample</td>
-    <td>0.5, 0.6, 0.7, 0.8, 0.9, 1.0</td>
+    <td>0.5, 0.6, 0.7, 0.8, 0.9, <b>1.0</b></td>
   </tr>
   <tr>
     <td colspan="2">colsample_bytree</td>
-    <td>0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0</td>
+    <td>0.4, 0.5, 0.6, 0.7, <b>0.8</b>, 0.9, 1.0</td>
   </tr>
   <tr>
     <td colspan="2">colsample_bylevel</td>
-    <td>0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0</td>
+    <td>0.4, <b>0.5</b>, 0.6, 0.7, 0.8, 0.9, 1.0</td>
   </tr>
   <tr>
     <td colspan="2">min_child_weight</td>
-    <td>0.5, 1.0, 3.0, 5.0, 7.0, 10.0</td>
+    <td><b>0.5</b>, 1.0, 3.0, 5.0, 7.0, 10.0</td>
   </tr>
   <tr>
     <td colspan="2">gamma</td>
-    <td>0, 0.25, 0.5, 1.0</td>
+    <td>0, 0.25, 0.5, <b>1.0</b></td>
   </tr>
   <tr>
     <td colspan="2">reg_lambda</td>
-    <td>0.1, 1.0, 5.0, 10.0, 50.0, 100.0</td>
+    <td>0.1, 1.0, 5.0, 10.0, 50.0, <b>100.0</b></td>
   </tr>
   <tr>
     <td colspan="2">n_estimators</td>
-    <td>50, 100, 500, 1000</td>
+    <td>50, <b>100</b>, 500, 1000</td>
   </tr>
 </table>
 
-*Table ?: Gridsearch performed for the hyperparameters of the xgboost* 
+*Table ?: Gridsearch performed for the hyperparameters of the xgboost for the third submission. The values in bold are the ones that provided the best results.* 
+
 
 ### Submission 4 
 
@@ -518,3 +524,22 @@ Future work :
 - Saurabhchand Bhati: AutoEncoder, LSTM experiments 
 - Sonal Joshi: activity detection
 - Laureano Moro-Velazquez: MFCC, ivectors, supervision 
+
+
+# Removed info 
+
+| Hyperparameters  	| Values           	|
+|------------------	|------------------	|
+| objective        	| reg:squarederror 	|
+| silent       	        | False               	|
+| max_depth        	| 2                	|
+| learning_rate    	| 0.3             	|
+| subsample        	| 1.0              	|
+| colsample_bytree 	| 0.8              	|
+| colsample_bylevel     | 0.5                	|
+| min_child_weight 	| 0.5                	|
+| gamma 	        | 1.0                	|
+| reg_lambda 	        | 100.0                	|
+| n_estimators 	        | 100                	|
+
+*Table ?: Best hyperparameters found with CIS-PD for submission 3.*
