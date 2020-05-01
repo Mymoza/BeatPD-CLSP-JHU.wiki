@@ -63,6 +63,34 @@ sub-paragraph for each submission.
 
 🔴TODO: What about REAL-PD in the submissions? 
 
+
+## Data Preparation  
+
+[[/images/features-diagram.png|Different input data used]]
+
+*Figure ?: Different data we used as input.*
+
+For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
+
+For the SVR, the best results were obtained on original data and inactivity removed for ON/OFF and tremor, but dyskinesia was obtaining better results with just original data where inactivity was not removed. 
+
+For all the submissions, we focused our work on the CIS-PD database. 
+
+## Cross-validation with 5-folds 
+
+We empirically decided to do a 5-fold cross-validation per patient. All the measurements of a patient were divided into 5 groups, where we tried to make the groups as balanced as possible, using only on/off as the unique label to balance the groups. In CIS-PD, the subject `1046` did not have any labels for on/off, so tremor was used for that subject. 
+
+Creating folds on a multilabel dataset certainly proved to be a challenge, where there might still be some room for improvement.
+
+🙌: Add some graphs explaining the balancing? 
+
+🙌: For REAL-PD, are there subjects without any labels for on/off? If so, then we're not optimal by not manually selecting another label for that subject 
+
+🟡TODO: How could we improve the balancing? 
+
+## Intermediate submissions 
+
+
 <table>
   <tr>
     <th>Submission</th>
@@ -174,23 +202,6 @@ sub-paragraph for each submission.
 
 *Table ?: Features used for CIS-PD for the different submissions*
 
-## Preprocessing of the data (🤔 is it called preprocessing?) 
-
-[[/images/features-diagram.png|Different input data used]]
-
-*Figure ?: Different data we used as input.*
-
-For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
-
-For the SVR, the best results were obtained on original data and inactivity removed for ON/OFF and tremor, but dyskinesia was obtaining better results with just original data where inactivity was not removed. 
-
-For all the submissions, we focused our work on the CIS-PD database. 
-
-## Cross validation with 5-folds 
-
-TODO 
-
-## Intermediate submissions 
 
 ### Submission 1 
 
@@ -234,7 +245,7 @@ For the first two submissions, we found the best hyperparameters with CIS-PD dat
 
 For the REAL-PD database, we used the same hyperparameters. However, global normalization was nor performed like it was the case for CIS-PD in this second submission. 
 
-### Submission 3 - April 8th
+### Submission 3
 
 For the third submission, tsfresh with a hyperparameter search was submitted. At this time, the improvements obtained with the hyperparameter search were much better than the results obtained with the SVR so no fusion was performed. 
 
