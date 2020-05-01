@@ -18,7 +18,7 @@ Affiliations
 Include 1 short sentence description of your method that can be used in a main text table.
 ```
 
-We used `tsfresh` to extract timeseries characteristics followed by xgboost with hyperparameter search to predict the on/off status, and the severity of tremor & dyskinesia.  
+We used `tsfresh` to extract timeseries features followed by xgboost with hyperparameter search to predict the on/off status, and the severity of tremor & dyskinesia.
 
 # Background/Introduction
 
@@ -35,13 +35,13 @@ Please try to address the following points:
 - Where there any novel approaches taken in regards to feature selection, data imputation, ranking, etc?
 ```
 
-For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost, and the second approach is using a SVRs in a couple of ways. 
+For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost, and the second approach is using a Support Vector Regressor (SVR) in a couple of ways. 
 
+- `SVR`: one SVR per subject, sharing the same hyperparameters
 
-We decided to work with a Support Vector Regressor (SVR) to perform regression. 
+- `SVR Per Patient`: one SVR per subject, each model have their own hyperparameters tuned. Our motivation to try this was because we realized the MSE per patient was varying a lot. We thought that choosing the best hyperparameters might lead to overfitting, but it was worth trying considering the data might be very different from one subject to another as labels are very subjective to the subject's perception of the severity of their symptoms.
 
-SVR - regression 
-SVR - per patient motivation is MSE fluctuates a lot per patient, labels are very subjective, 
+- `SVR Everyone`: one SVR for all the data, and we added subject information with a one-hot vector. 
 
 # Methods
 
