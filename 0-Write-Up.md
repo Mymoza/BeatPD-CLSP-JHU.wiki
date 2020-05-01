@@ -35,9 +35,12 @@ Please try to address the following points:
 - Where there any novel approaches taken in regards to feature selection, data imputation, ranking, etc?
 ```
 
+
 tsfresh + xgboost 
 
 inactivity removal because straight lines 
+
+We decided to work with a Support Vector Regressor (SVR) to perform regression. 
 
 SVR - regression 
 SVR - per patient motivation is MSE fluctuates a lot per patient, labels are very subjective, 
@@ -171,6 +174,8 @@ sub-paragraph for each submission.
 
 *Table ?: Features used for CIS-PD for the different submissions*
 
+## Preprocessing of the data (🤔 is it called preprocessing?) 
+
 [[/images/features-diagram.png|Different input data used]]
 
 *Figure ?: Different data we used as input.*
@@ -180,6 +185,12 @@ For tsfresh and xgboost, the data used was always the original one where inactiv
 For the SVR, the best results were obtained on original data and inactivity removed for ON/OFF and tremor, but dyskinesia was obtaining better results with just original data where inactivity was not removed. 
 
 For all the submissions, we focused our work on the CIS-PD database. 
+
+## Cross validation with 5-folds 
+
+TODO 
+
+## Intermediate submissions 
 
 ### Submission 1 
 
@@ -225,19 +236,15 @@ For the REAL-PD database, we used the same hyperparameters. However, global norm
 
 ### Submission 3 - April 8th
 
-`ON/OFF:` tsfresh with hyperparameter search
-
-`Tremor:` tsfresh with hyperparameter search
-
-`Dyskinesia:` tsfresh with hyperparameter search
+For the third submission, tsfresh with a hyperparameter search was submitted. At this time, the improvements obtained with the hyperparameter search were much better than the results obtained with the SVR so no fusion was performed. 
 
 Some new features were added: 
-- FFT 
+- Fast Fourier Transform (FFT) 
 - Features extracted from the absolute value were added (motivation was 2017 challenge paper)
 
-REAL-PD : We used the files from submission 2. So if you changed the hyperparameters of REAL-PD with the new hyperparameters from CIS-PD submission 3, the same exact label was obtained for all "utterances" of a subjectid. Weird??? We used the hyperparameters from submission 2 but you still used the features added at this stage.
+🟡TODO: Add reference to that paper that was doing the absolute value thing 
 
-🟡TODO: Nanxin to send the list of features extracted with the package in a table, identifying the differences between the submissions
+For the REAL-PD database, the same prediction CSV file as submission 2 was used. One pitfall we encountered at this stage is that if we used the best set of hyperparameters found on the CIS-PD database, the exact same label was obtained for all the measurement ids of a subject, so that forced us to reuse the hyperparameters from submission 1 and 2. However, the new features were added.
  
 <table>
   <tr>
@@ -289,6 +296,7 @@ REAL-PD : We used the files from submission 2. So if you changed the hyperparame
     <td>50, 100, 500, 1000</td>
   </tr>
 </table>
+
 *Table ?: Gridsearch performed for the hyperparameters of the xgboost* 
 
 ### Submission 4 
@@ -304,6 +312,10 @@ REAL-PD : We used the files from submission 2. So if you changed the hyperparame
 `Dyskinesia:` average of predictions:
 - tsfresh with per-patient tunning and using training data for stop criterion
 - i-vectors with SVR per-patient tunning
+
+🟡TODO: Explain what is the different between tsfresh and tsfresh with per-patient tuning 
+
+🟡TODO: Explain what is training data for stop criterion 
 
 [[/images/submission4-pipeline-sub4-dysk.png|Pipeline for dyskinesia in the 4th submission]]
 
@@ -364,7 +376,6 @@ The ivector used for this 4th submission was extracted/trained(🧐?) on trainin
 
 *Table ?: Gridsearch performed on the hyperparameters for the i-vector and SVR*
 
-
 The SVR Per-Patient tuning predictions are made by training one SVR per subject. However, the hyperparameters for the SVR are tuned for each subject individually, so they have different values for the `C` parameter of the SVR and also a different number of components when PCA is performed. 
 
 To find which configuration is the best for each subject, we compute the weighted final score(*) over the 5 folds for each subject. Then, we choose the configuration that has the lowest weighted final score as the best configuration. 
@@ -384,7 +395,6 @@ Initially, we made some experiments with different kernels and epsilon values, b
 | 1044     	|           50              	|     0.002     	|         0.09694768640213237 |
 | 1048     	|           650              	|     0.2     	|         0.4505302952804157 |
 | 1049     	|           250              	|     0.2     	|         0.4001809543831368 |
-
 
 
 REAL-PD : We did gridsearch and global normalization. 
