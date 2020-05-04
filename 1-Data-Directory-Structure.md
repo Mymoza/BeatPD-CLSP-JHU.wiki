@@ -4,7 +4,8 @@ It was listed thoroughly for CIS-PD database, but you can image that REAL-PD con
 
 ```
 |--cis-pd.ancillary_data : 352 extra files given by the challenge. 
-|--cis-pd.ancillary_data.high_pass_mask : Mask with [0,1] of where the high pass filter identified inactivity on ancillary data
+|--cis-pd.ancillary_data.high_pass_mask : Mask with [0,1] of where the high pass filter identified
+|                                         inactivity on ancillary data
 |
 |--cis-pd.clinical_data : Demographics data about the subjects_id and measurement_id 
 |   |
@@ -23,7 +24,8 @@ It was listed thoroughly for CIS-PD database, but you can image that REAL-PD con
 |--cis-pd.training_data.wav_Y
 |--cis-pd.training_data.wav_Z
 |
-|--cis-pd.training_data.derivative_original_data : first derivative of accelerometer. High pass filter was also applied so inactivty is removed in these files.  
+|--cis-pd.training_data.derivative_original_data : first derivative of accelerometer. High pass filter was also 
+|                                                   applied so inactivty is removed in these files.  
 |
 |--cis-pd.training_data.high_pass : Original data where high pass filtered was applied.
 |--cis-pd.training_data.high_pass.wav_X : High Pass filtered data to wav files (inactivity is not removed) 
