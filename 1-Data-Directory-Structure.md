@@ -1,4 +1,6 @@
-## Data Directory structure 
+This page only gives a reference about what folders can be in the data directory and what they contains.
+
+It was listed thoroughly for CIS-PD database, but you can image that REAL-PD contains all the similar folders as well. 
 
 ```
 |--cis-pd.ancillary_data : 352 extra files given by the challenge. 
@@ -37,9 +39,9 @@
 |--cis-pd.training_data.k_fold_v2 : Balanced (as much as possible) folds. NaN are replaced with -1 values
 |--cis-pd.training_data.k_fold_v3 : Balanced (as much as possible) folds. NaNs are used. 
 |
-|--cis-pd.training_data.no_silence : Silence removed with pct_change technique 
-|
 |--cis-pd.testing_data
+|--cis-pd.testing_data.high_pass
+|--cis-pd.testing_data.high_pass_mask
 |
 |--real-pd.ancillary_data : Extra data given by the challenge
 |--real-pd.ancillary_data.high_pass_mask
@@ -54,10 +56,6 @@
 |   |
 |   |------ smartphone_accelerometer : 526 files
 |   |------ smartwatch_accelerometer : 535 files
-|   |------ smartwatch_gyroscope : 535 files
+|   |------ smartwatch_gyroscope : 535 files 
 |
-|--real-pd.training_data.k_fold : Labels divided in 5 folds from which we can read the measurement_id 
-|
-|-- ubm.dat
-|-- gmm.hdf5
 ```
