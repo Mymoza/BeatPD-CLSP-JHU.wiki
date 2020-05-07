@@ -420,7 +420,62 @@ Initially, we made some experiments with different kernels and epsilon values, b
 | 1049     	|           250              	|     0.2     	|         0.4001809543831368 |
 
 
-REAL-PD : We did gridsearch and global normalization. 
+REAL-PD : We did gridsearch and global normalization. No per-patient tuning.
+4th submission file real pd 
+3rd submission file  cis pd 
+
+
+
+# Conclusion/Discussion
+
+```
+(suggested limit 200 words)
+
+This section should include a short summary and any insights gained during the algorithm.
+For example, which dataset was most informative? You can include future directions.
+You may also add some discussion on the general performance of your methodology (if you wish) and if there were pitfalls, what are they?
+```
+
+Future work : 
+- Try FAST AI to extract time series features : https://ai-fast-track.github.io/timeseries/ 
+- Fine tuning on REAL-PD data directly? 
+- Balacing the kfolds well? 
+- gradient boosting trees implementation which is both a drop-in replacement and competitive to xgboost (sometimes slightly better) https://catboost.ai/docs/concepts/python-quickstart.html 
+
+# References 
+
+1. Christ, M., Braun, N., Neuffer, J., & Kempa-Liehr, A. W. (2018). Time series feature extraction on basis of scalable hypothesis tests (tsfresh–a python package). Neurocomputing, 307, 72-77. 
+
+2. Wang, J., Song, X., & Farahi, A. Parkinson’s Disease Digital Biomarker DREAM Challenge. [Paper](https://www.biorxiv.org/content/10.1101/2020.01.13.904722v2.full) - [Challenge website](http://dreamchallenges.org/project/parkinsons-disease-digital-biomarker-dream-challenge/) - [Poster](http://midwestbigdatahub.org/wp-content/uploads/2017/09/Parkinson-DREAM-challenge-Poster.pdf).
+
+# Authors Statement
+
+`Please list all author’s contributions`
+
+- Marie-Philippe Gill: Data preparation, SVR experiments, write-up, GitHub 
+- Nanxin Chen: tsfresh 
+- Saurabhchand Bhati: AutoEncoder, LSTM experiments 
+- Sonal Joshi: activity detection
+- Laureano Moro-Velazquez: MFCC, ivectors, supervision 
+
+
+# Removed info 
+
+| Hyperparameters  	| Values           	|
+|------------------	|------------------	|
+| objective        	| reg:squarederror 	|
+| silent       	        | False               	|
+| max_depth        	| 2                	|
+| learning_rate    	| 0.3             	|
+| subsample        	| 1.0              	|
+| colsample_bytree 	| 0.8              	|
+| colsample_bylevel     | 0.5                	|
+| min_child_weight 	| 0.5                	|
+| gamma 	        | 1.0                	|
+| reg_lambda 	        | 100.0                	|
+| n_estimators 	        | 100                	|
+
+*Table ?: Best hyperparameters found with CIS-PD for submission 3.*
 
 <table>
   <tr>
@@ -493,53 +548,3 @@ REAL-PD : We did gridsearch and global normalization.
     <td></td>
   </tr>
 </table>
-
-# Conclusion/Discussion
-
-```
-(suggested limit 200 words)
-
-This section should include a short summary and any insights gained during the algorithm.
-For example, which dataset was most informative? You can include future directions.
-You may also add some discussion on the general performance of your methodology (if you wish) and if there were pitfalls, what are they?
-```
-
-Future work : 
-- Try FAST AI to extract time series features : https://ai-fast-track.github.io/timeseries/ 
-- Fine tuning on REAL-PD data directly? 
-- Balacing the kfolds well? 
-
-# References 
-
-1. Christ, M., Braun, N., Neuffer, J., & Kempa-Liehr, A. W. (2018). Time series feature extraction on basis of scalable hypothesis tests (tsfresh–a python package). Neurocomputing, 307, 72-77. 
-
-2. Wang, J., Song, X., & Farahi, A. Parkinson’s Disease Digital Biomarker DREAM Challenge. [Paper](https://www.biorxiv.org/content/10.1101/2020.01.13.904722v2.full) - [Challenge website](http://dreamchallenges.org/project/parkinsons-disease-digital-biomarker-dream-challenge/) - [Poster](http://midwestbigdatahub.org/wp-content/uploads/2017/09/Parkinson-DREAM-challenge-Poster.pdf).
-
-# Authors Statement
-
-`Please list all author’s contributions`
-
-- Marie-Philippe Gill: Data preparation, SVR experiments, write-up, GitHub 
-- Nanxin Chen: tsfresh 
-- Saurabhchand Bhati: AutoEncoder, LSTM experiments 
-- Sonal Joshi: activity detection
-- Laureano Moro-Velazquez: MFCC, ivectors, supervision 
-
-
-# Removed info 
-
-| Hyperparameters  	| Values           	|
-|------------------	|------------------	|
-| objective        	| reg:squarederror 	|
-| silent       	        | False               	|
-| max_depth        	| 2                	|
-| learning_rate    	| 0.3             	|
-| subsample        	| 1.0              	|
-| colsample_bytree 	| 0.8              	|
-| colsample_bylevel     | 0.5                	|
-| min_child_weight 	| 0.5                	|
-| gamma 	        | 1.0                	|
-| reg_lambda 	        | 100.0                	|
-| n_estimators 	        | 100                	|
-
-*Table ?: Best hyperparameters found with CIS-PD for submission 3.*
