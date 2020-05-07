@@ -424,7 +424,14 @@ REAL-PD : We did gridsearch and global normalization. No per-patient tuning.
 4th submission file real pd 
 3rd submission file  cis pd 
 
+### Final Submission 
 
+For the final submission, we submitted:
+- `ON/OFF`: 4th submission
+- `Tremor`:
+    - CIS-PD: 3rd submission
+    - REAL-PD: 4th submission (because it has gridsearch)
+- `Dyskinesia`: 4th submission
 
 # Conclusion/Discussion
 
