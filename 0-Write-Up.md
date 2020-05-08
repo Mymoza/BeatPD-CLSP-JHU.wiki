@@ -319,7 +319,7 @@ For the REAL-PD database, the same prediction CSV file as submission 2 was used.
   </tr>
 </table>
 
-*Table ?: Gridsearch performed for the hyperparameters of the xgboost for the third submission. The values in bold are the ones that provided the best results.* 
+*Table ?: Gridsearch performed for the hyperparameters of the xgboost for the third submission. The values in bold are the ones that provided the best results on the CIS-PD database.* 
 
 
 ### Submission 4 
@@ -418,11 +418,26 @@ Initially, we made some experiments with different kernels and epsilon values, b
 | 1044     	|           50              	|     0.002     	|         0.09694768640213237 |
 | 1048     	|           650              	|     0.2     	|         0.4505302952804157 |
 | 1049     	|           250              	|     0.2     	|         0.4001809543831368 |
+*Table ?: LEGEND TO DO* 
 
+For REAL-PD, we performed a gridsearch and applied global normalization. Unlike CIS-PD, there was no per-patient tuning. We tried to tuned the best parameters for each task and each subtype (phone_accelerometer, watch_accelerometer, watch_gyroscope), but the best results overall were obtained with tremor and watch_gyroscope. So we used those parameters across the three tasks and subtypes hoping for better generalization. 
 
-REAL-PD : We did gridsearch and global normalization. No per-patient tuning.
-4th submission file real pd 
-3rd submission file  cis pd 
+| Hyperparameters  	| Values           	|
+|------------------	|------------------	|
+| objective        	| reg:squarederror 	|
+| max_depth        	| 3                	|
+| silent        	| False                	|
+| learning_rate    	| 0.3             	|
+| subsample        	| 0.7              	|
+| colsample_bylevel 	| 0.8              	|
+| colsample_bytree 	| 0.4              	|
+| min_child_weight 	| 5.0                	|
+| gamma              	| 1.0               	|
+| reg_lambda     	| 50.0               	|
+| n_estimators     	| 100               	|
+
+*Table ?: Hyperparameters used for REAL-PD in the 4th submission, for all tasks and all subtasks.*
+
 
 ### Final Submission 
 
