@@ -443,11 +443,15 @@ For REAL-PD, we performed a gridsearch and applied global normalization. Unlike 
 ### Final Submission 
 
 For the final submission, we submitted:
-- `ON/OFF`: 4th submission
+- `ON/OFF`:
+    - CIS-PD: 4th submission
+    - REAL-PD: 4th submission
 - `Tremor`:
     - CIS-PD: 3rd submission
     - REAL-PD: 4th submission (because it has gridsearch)
 - `Dyskinesia`: 4th submission
+    - CIS-PD: 4th submission
+    - REAL-PD: 4th submission
 
 # Conclusion/Discussion
 
