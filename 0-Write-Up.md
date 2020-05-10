@@ -40,7 +40,7 @@ Please try to address the following points:
 For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost, and the second approach is using a Support Vector Regressor (SVR) in a couple of ways. 
 
 🔴TODO: Talk about the motivation for xgboost + tsfresh, I haven't had time to do that, can someone help?
-
+`tsfresh` is used before in other year's challenge. It extracts statistical data from the signal and it had a lot of success before on similar tasks. We choose `xgboost` because it is good at handling tabular data coming from `tsfresh` data extraction. Also decision trees can select important features and combine them to make strong predictions.
 
 - `SVR`: one SVR per subject, sharing the same hyperparameters
 
@@ -250,6 +250,7 @@ Some new features were added:
 - Features extracted from the absolute value were added (motivation was 2017 challenge paper)
 
 🔴TODO: Add reference to that paper that was doing the absolute value thing. Nanxin, do you have it?
+https://www.synapse.org/#!Synapse:syn10611666/wiki/493491
 
 For the REAL-PD database, the same prediction CSV file as submission 2 was used. One pitfall we encountered at this stage is that if we used the best set of hyperparameters found on the CIS-PD database, the exact same label was obtained for all the measurement ids of a subject, so that forced us to reuse the hyperparameters from submission 1 and 2. However, the new features were added.
 
@@ -312,17 +313,19 @@ For the REAL-PD database, the same prediction CSV file as submission 2 was used.
 
 *Figure ?: Pipeline of the 4th submission for ON/OFF and tremor.*
 
-`ON/OFF:` tsfresh with per-patient tunning and using training data for stop criterion
+`ON/OFF:` tsfresh+xgboost with per-patient tunning and using training data for stop criterion
 
-`Tremor:` tsfresh with per-patient tunning and using training data for stop criterion
+`Tremor:` tsfresh+xgboost with per-patient tunning and using training data for stop criterion
 
 `Dyskinesia:` average of predictions:
 - tsfresh with per-patient tunning and using training data for stop criterion
 - i-vectors with SVR per-patient tunning
 
 🔴TODO: Explain what is the different between tsfresh and tsfresh with per-patient tuning 
+Per-patient tuning uses different hyperparameter for different patient. Those hyperparameters come from the grid search based on our k-fold split for each patient. 
 
 🔴TODO: Explain what is training data for stop criterion. Can someone help me out? 
+Not sure if this is important since it only influence our cross validation results. For evaluation data we can only do this.
 
 [[/images/submission4-pipeline-sub4-dysk.png|Pipeline for dyskinesia in the 4th submission]]
 
