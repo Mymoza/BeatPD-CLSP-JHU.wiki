@@ -419,7 +419,7 @@ Initially, we made some experiments with different kernels and epsilon values, b
 | 1048     	|           650              	|     0.2     	|         0.4505302952804157 |
 | 1049     	|           250              	|     0.2     	|         0.4001809543831368 |
 
-*Table ?: LEGEND TO DO* 
+*Table ?: Best hyperparameters for each subject found on dysk_orig_auto60* 
 
 For REAL-PD, we performed a gridsearch and applied global normalization. Unlike CIS-PD, there was no per-patient tuning. We tried to tuned the best parameters for each task and each subtype (phone_accelerometer, watch_accelerometer, watch_gyroscope), but the best results overall were obtained with tremor and watch_gyroscope. So we used those parameters across the three tasks and subtypes hoping for better generalization. 
 
