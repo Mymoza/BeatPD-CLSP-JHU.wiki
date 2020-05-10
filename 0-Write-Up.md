@@ -1,5 +1,7 @@
 # Title
 
+🔴TODO:  Any title idea? I'm never good for titles
+
 Team: JHU-CLSP 
 
 - Marie-Philippe Gill
@@ -8,7 +10,7 @@ Team: JHU-CLSP
 - Sonal Joshi 
 - Laureano Moro-Velazquez
 
-
+🔴TODO: I'm not sure how to write the affiliations well 
 Affiliations
 
 # Summary Sentence
@@ -37,6 +39,9 @@ Please try to address the following points:
 
 For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost, and the second approach is using a Support Vector Regressor (SVR) in a couple of ways. 
 
+🔴TODO: Talk about the motivation for xgboost + tsfresh, I haven't had time to do that, can someone help?
+
+
 - `SVR`: one SVR per subject, sharing the same hyperparameters
 
 - `SVR Per Patient`: one SVR per subject, each model have their own hyperparameters tuned. Our motivation to try this was because we realized the MSE per patient was varying a lot. We thought that choosing the best hyperparameters might lead to overfitting, but it was worth trying considering the data might be very different from one subject to another as labels are very subjective to the subject's perception of the severity of their symptoms.
@@ -58,19 +63,11 @@ If you submitted multiple predictions, please specify which is the difference am
 (e.g. only parameters tuning or different algorithms). If needed, you can decide to write one
 sub-paragraph for each submission.
 ```
-
-🔴TODO: What about REAL-PD in the submissions? 
-
-
 ## Data Preparation  
 
 [[/images/features-diagram.png|Different input data used]]
 
 *Figure ?: Different data we used as input.*
-
-🟡TODO: I don't remember why we had to apply a high pass filter to remove inactivity? I know without it we couldn't detect inactivity. Probably because it wasn't around 0 obviously but why... 
-
-🟡TODO: Consequences in general of a signal not centered at 0? 
 
 When we received the data and plotted it in a graph, it was obvious that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, the signal wasn't centered around zero. Those inactive lines could be higher than 0, so a high pass filter was applied to correct it. It was then possible to detect inactivity and remove it.
 
@@ -79,7 +76,6 @@ To identify and remove inactivity, there are two conditions:
 - A value needs to be lower than the energy threshold. If `energy_threshold = 10`, then the threshold for each axis will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold. 
 
 - The second condition, called `duration_threshold`, represents the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
-
 
 For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
 
@@ -93,14 +89,7 @@ We empirically decided to do a 5-fold cross-validation per patient. All the meas
 
 Creating folds on a multilabel dataset certainly proved to be a challenge, where there might still be some room for improvement.
 
-🙌: Add some graphs explaining the balancing? 
-
-🙌: For REAL-PD, are there subjects without any labels for on/off? If so, then we're not optimal by not manually selecting another label for that subject 
-
-🟡TODO: How could we improve the balancing? 
-
 ## Intermediate submissions 
-
 
 <table>
   <tr>
@@ -248,10 +237,6 @@ The parameters used are the same as for the first submission, and they are shown
 
 *Figure ?: Pipeline for dyskinesia in the 2nd submission*
 
-🟡TODO: What is global normalization? 
-
-🟡TODO: What is gradient boosting regression for fusion? any parameters? 
-
 For the first two submissions, we found the best hyperparameters with CIS-PD database and we used the same ones for REAL-PD. 
 
 For the REAL-PD database, we used the same hyperparameters. However, global normalization was nor performed like it was the case for CIS-PD in this second submission. 
@@ -264,7 +249,7 @@ Some new features were added:
 - Fast Fourier Transform (FFT) 
 - Features extracted from the absolute value were added (motivation was 2017 challenge paper)
 
-🟡TODO: Add reference to that paper that was doing the absolute value thing 
+🔴TODO: Add reference to that paper that was doing the absolute value thing. Nanxin, do you have it?
 
 For the REAL-PD database, the same prediction CSV file as submission 2 was used. One pitfall we encountered at this stage is that if we used the best set of hyperparameters found on the CIS-PD database, the exact same label was obtained for all the measurement ids of a subject, so that forced us to reuse the hyperparameters from submission 1 and 2. However, the new features were added.
 
@@ -321,7 +306,6 @@ For the REAL-PD database, the same prediction CSV file as submission 2 was used.
 
 *Table ?: Gridsearch performed for the hyperparameters of the xgboost for the third submission. The values in bold are the ones that provided the best results on the CIS-PD database.* 
 
-
 ### Submission 4 
 
 [[/images/submission4-pipeline-sub4-onoff-tremor.png|Pipeline for dyskinesia in the 4th submission]]
@@ -336,15 +320,15 @@ For the REAL-PD database, the same prediction CSV file as submission 2 was used.
 - tsfresh with per-patient tunning and using training data for stop criterion
 - i-vectors with SVR per-patient tunning
 
-🟡TODO: Explain what is the different between tsfresh and tsfresh with per-patient tuning 
+🔴TODO: Explain what is the different between tsfresh and tsfresh with per-patient tuning 
 
-🟡TODO: Explain what is training data for stop criterion 
+🔴TODO: Explain what is training data for stop criterion. Can someone help me out? 
 
 [[/images/submission4-pipeline-sub4-dysk.png|Pipeline for dyskinesia in the 4th submission]]
 
 *Fig ?: Pipeline of the 4th submission for dyskinesia.*
 
-The ivector used for this 4th submission was extracted/trained(🧐?) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table (🙋‍♀️ref), but these provided the best results.
+The ivector used for this 4th submission was extracted/trained (🔴what is the correct vocabulary -- Laureano?) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table (🙋‍♀️ref), but these provided the best results.
 
 🧐QUESTION: Not sure if "Hyperparameters is a good word as I'm also talking about data?" 
 
@@ -462,6 +446,8 @@ This section should include a short summary and any insights gained during the a
 For example, which dataset was most informative? You can include future directions.
 You may also add some discussion on the general performance of your methodology (if you wish) and if there were pitfalls, what are they?
 ```
+
+🔴TODO: Write the conclusion 
 
 Future work : 
 - Try FAST AI to extract time series features : https://ai-fast-track.github.io/timeseries/ 
