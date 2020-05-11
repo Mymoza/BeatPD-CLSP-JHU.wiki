@@ -24,7 +24,7 @@ Affiliations
 Include 1 short sentence description of your method that can be used in a main text table.
 ```
 
-We used `tsfresh` to extract timeseries features followed by xgboost with hyperparameter search to predict the on/off status, and the severity of tremor & dyskinesia.
+We used `tsfresh` to extract timeseries features followed by xgboost with hyperparameter search to predict the on/off status, and the severity of tremor. For dyskinesia we prepared a fusion of scores between `tsfresh` with xgboost and autoencoder-ivector-svr.
 
 # Background/Introduction
 
@@ -41,9 +41,9 @@ Please try to address the following points:
 - Where there any novel approaches taken in regards to feature selection, data imputation, ranking, etc?
 ```
 
-For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost, and the second approach is using a Support Vector Regressor (SVR) in a couple of ways. 
+For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost classifier, and a second approach is using autoencoder features and i-vector embeddings to characterize the time series and Support Vector Regressor (SVR) to predict the final scores. 
 
-`tsfresh` is used before in other year's challenge (2). It extracts statistical data from the signal and it had a lot of success before on similar tasks. We choose `xgboost` because it is good at handling tabular data coming from `tsfresh` data extraction. Also decision trees can select important features and combine them to make strong predictions.
+`tsfresh` is used before similar challenges (2). It extracts statistical data from the signal and it had a lot of success before on similar tasks. We choose `xgboost` because it is good at handling tabular data coming from `tsfresh` data extraction. Also decision trees can select important features and combine them to make strong predictions.
 
 We tried the following SVRs. `SVR` was used in the second submission, and `SVR Per Patient was used in the 4th submission.
 
