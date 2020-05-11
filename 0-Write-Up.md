@@ -39,9 +39,9 @@ Please try to address the following points:
 
 For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost, and the second approach is using a Support Vector Regressor (SVR) in a couple of ways. 
 
-🔴TODO: Talk about the motivation for xgboost + tsfresh, I haven't had time to do that, can someone help?
+`tsfresh` is used before in other year's challenge (2). It extracts statistical data from the signal and it had a lot of success before on similar tasks. We choose `xgboost` because it is good at handling tabular data coming from `tsfresh` data extraction. Also decision trees can select important features and combine them to make strong predictions.
 
-`tsfresh` is used before in other year's challenge. It extracts statistical data from the signal and it had a lot of success before on similar tasks. We choose `xgboost` because it is good at handling tabular data coming from `tsfresh` data extraction. Also decision trees can select important features and combine them to make strong predictions.
+We tried the following SVRs. `SVR` was used in the second submission, and `SVR Per Patient was used in the 4th submission.
 
 - `SVR`: one SVR per subject, sharing the same hyperparameters
 
