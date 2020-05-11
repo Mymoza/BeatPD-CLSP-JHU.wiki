@@ -56,6 +56,8 @@ We tried the following SVRs. `SVR` was used in the second submission, and `SVR P
 
 - `SVR Everyone`: one SVR for all the data, and we added subject information with a one-hot vector. 
 
+For both approaches we perform a 5-fold cross-validation
+
 # Methods
 
 ```
@@ -71,19 +73,21 @@ If you submitted multiple predictions, please specify which is the difference am
 (e.g. only parameters tuning or different algorithms). If needed, you can decide to write one
 sub-paragraph for each submission.
 ```
-## Data Preparation  
+## Data Pre-processing  
 
 [[/images/features-diagram.png|Different input data used]]
 
-*Figure ?: Different data we used as input.*
+*Figure ?: Different data pre-processing options.*
 
-When we received the data and plotted it in a graph, it was obvious that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, the signal wasn't centered around zero. Those inactive lines could be higher than 0, so a high pass filter was applied to correct it. It was then possible to detect inactivity and remove it.
+After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize signals removing inactivity segments and offset.
 
 To identify and remove inactivity, there are two conditions:
 
 - A value needs to be lower than the energy threshold. If `energy_threshold = 10`, then the threshold for each axis will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold. 
 
 - The second condition, called `duration_threshold`, represents the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
+
+In the cross-validation experiments, we analyzed the use of original data, offset removal (high pass filtering) and inactivity removal.
 
 For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
 
