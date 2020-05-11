@@ -4,15 +4,18 @@
 
 Team: JHU-CLSP 
 
-- Marie-Philippe Gill
+- Marie-Philippe Gill *
 - Nanxin Chen
 - Saurabhchand Bhati
 - Sonal Joshi 
 - Laureano Moro-Velazquez
 
+Affiliations
 🔴TODO: I'm not sure how to write the affiliations well 
 
-Affiliations
+\* ÉTS Montreal 
+
+
 
 # Summary Sentence
 ```
