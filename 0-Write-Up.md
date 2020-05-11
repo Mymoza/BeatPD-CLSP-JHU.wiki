@@ -1,4 +1,4 @@
-# Title
+# tsfresh, xgboost and SVRs to predict PD medication status, tremor and dyskinesia severity 
 
 🔴TODO:  Any title idea? I'm never good for titles
 
@@ -11,6 +11,7 @@ Team: JHU-CLSP
 - Laureano Moro-Velazquez
 
 🔴TODO: I'm not sure how to write the affiliations well 
+
 Affiliations
 
 # Summary Sentence
@@ -440,11 +441,9 @@ You may also add some discussion on the general performance of your methodology 
 
 🔴TODO: Write the conclusion 
 
-Future work : 
-- Try FAST AI to extract time series features : https://ai-fast-track.github.io/timeseries/ 
-- Fine tuning on REAL-PD data directly? 
-- Balacing the kfolds well? 
-- gradient boosting trees implementation which is both a drop-in replacement and competitive to xgboost (sometimes slightly better) https://catboost.ai/docs/concepts/python-quickstart.html 
+`tsfresh` and `xgboost` provided great results on all three subchallenges of BEATPD. SVR with AutoEncoder features and ivectors sometimes performed well, but could probably be improved further. Balancing the folds well with a multilabel dataset proved to be a challenge and have a considerable impact on the results. 
+
+Further work could be done in exploring [FAST AI](https://ai-fast-track.github.io/timeseries/) to extract time series features, as `tsfresh` already proved to work well. To improve the final score obtained in the challenge, one could also fine-tuned more on the REAL-PD dataset as we focused on the CIS-PD database for this work. Also, we are interested in [CatBoost](https://catboost.ai/docs/concepts/python-quickstart.html), which seems to be competitive to xgboost and sometimes sligthly better. 
 
 # References 
 
