@@ -98,7 +98,6 @@ Creating folds on a multilabel dataset certainly proved to be a challenge, where
     <th><span style="font-weight:bold">Subchallenge</span></th>
     <th><span style="font-weight:bold">Scheme</span></th>
     <th><span style="font-weight:bold">Fusion</span></th>
-    <th>Final Score<br>on Test Folds</th>
     <th>Ranking</th>
   </tr>
   <tr>
@@ -106,20 +105,17 @@ Creating folds on a multilabel dataset certainly proved to be a challenge, where
     <td>ON/OFF</td>
     <td>tsfresh</td>
     <td></td>
-    <td></td>
     <td>6/15</td>
   </tr>
   <tr>
     <td>Tremor</td>
     <td>tsfresh</td>
     <td></td>
-    <td></td>
     <td>9/25</td>
   </tr>
   <tr>
     <td>Dyskinesia</td>
     <td>tsfresh</td>
-    <td></td>
     <td></td>
     <td>8/13</td>
   </tr>
@@ -128,21 +124,18 @@ Creating folds on a multilabel dataset certainly proved to be a challenge, where
     <td>ON/OFF</td>
     <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization</span></td>
     <td></td>
-    <td></td>
     <td>3/27</td>
   </tr>
   <tr>
     <td>Tremor</td>
     <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization + SVR</span></td>
     <td><span style="font-weight:400;font-style:normal">Gradient Boosting Regression</span></td>
-    <td></td>
     <td>9/25</td>
   </tr>
   <tr>
     <td>Dyskinesia</td>
     <td><span style="font-weight:400;font-style:normal">tsfresh with global normalization + SVR</span></td>
     <td><span style="font-weight:400;font-style:normal">Gradient Boosting Regression</span></td>
-    <td></td>
     <td>8/25</td>
   </tr>
   <tr>
@@ -150,20 +143,17 @@ Creating folds on a multilabel dataset certainly proved to be a challenge, where
     <td>ON/OFF</td>
     <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
     <td></td>
-    <td></td>
     <td>4/29</td>
   </tr>
   <tr>
     <td>Tremor</td>
     <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
     <td></td>
-    <td></td>
     <td>2/27</td>
   </tr>
   <tr>
     <td>Dyskinesia</td>
     <td><span style="font-weight:400;font-style:normal">tsfresh with hyperparameter search</span></td>
-    <td></td>
     <td></td>
     <td>3/27</td>
   </tr>
@@ -172,13 +162,11 @@ Creating folds on a multilabel dataset certainly proved to be a challenge, where
     <td>ON/OFF</td>
     <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span></td>
     <td></td>
-    <td></td>
     <td>4/34</td>
   </tr>
   <tr>
     <td>Tremor</td>
     <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span></td>
-    <td></td>
     <td></td>
     <td>5/33</td>
   </tr>
@@ -186,7 +174,6 @@ Creating folds on a multilabel dataset certainly proved to be a challenge, where
     <td>Dyskinesia</td>
     <td><span style="font-weight:400;font-style:normal">tsfresh with per-patient tunning and using training data for stop criterion</span><br><span style="font-weight:400;font-style:normal"> + i-vectors with SVR per-patient tunning</span></td>
     <td><span style="font-weight:400;font-style:normal">average of predictions</span></td>
-    <td></td>
     <td>3/32</td>
   </tr>
 </table>
@@ -248,11 +235,8 @@ For the third submission, tsfresh with a hyperparameter search was submitted. At
 
 Some new features were added: 
 - Fast Fourier Transform (FFT) 
-- Features extracted from the absolute value were added (motivation was 2017 challenge paper)
+- Features extracted from the absolute value were added (inspired by (2) and (3))
 
-🔴TODO: Add reference to that paper that was doing the absolute value thing. Nanxin, do you have it?
-
-https://www.synapse.org/#!Synapse:syn10611666/wiki/493491
 
 For the REAL-PD database, the same prediction CSV file as submission 2 was used. One pitfall we encountered at this stage is that if we used the best set of hyperparameters found on the CIS-PD database, the exact same label was obtained for all the measurement ids of a subject, so that forced us to reuse the hyperparameters from submission 1 and 2. However, the new features were added.
 
@@ -467,6 +451,8 @@ Future work :
 1. Christ, M., Braun, N., Neuffer, J., & Kempa-Liehr, A. W. (2018). Time series feature extraction on basis of scalable hypothesis tests (tsfresh–a python package). Neurocomputing, 307, 72-77. 
 
 2. Wang, J., Song, X., & Farahi, A. Parkinson’s Disease Digital Biomarker DREAM Challenge. [Paper](https://www.biorxiv.org/content/10.1101/2020.01.13.904722v2.full) - [Challenge website](http://dreamchallenges.org/project/parkinsons-disease-digital-biomarker-dream-challenge/) - [Poster](http://midwestbigdatahub.org/wp-content/uploads/2017/09/Parkinson-DREAM-challenge-Poster.pdf).
+
+3.  Schaff, J. Feature Generation to predict Parkinson’s Bradykinesia, Dyskinesia, and Tremor Symptoms ([syn10611666](https://www.synapse.org/#!Synapse:syn10611666/wiki/493491)) 
 
 # Authors Statement
 
