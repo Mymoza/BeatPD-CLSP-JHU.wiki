@@ -97,8 +97,6 @@ For the SVR, the best results were obtained on original data and inactivity remo
 
 We empirically decided to do a 5-fold cross-validation per patient. All the measurements of a patient were divided into 5 groups, where we tried to make the groups as balanced as possible, using only on/off as the unique label to balance the groups. In CIS-PD, the subject `1046` did not have any labels for on/off, so tremor was used for that subject. 
 
-Creating folds on a multilabel dataset certainly proved to be a challenge, where there might still be some room for improvement.
-
 ## Intermediate submissions 
 
 <table>
@@ -222,7 +220,7 @@ For the REAL-PD database, the hyperparameters used are the ones we found that wo
 
 ### Submission 2  
 
-For the second submission, we added global normalization for all subchallenges. For tremor and dyskinesia, a fusion of the predictions from tsfresh + xgboost and SVR were made using gradient boosting regression. Figure ? and ? respectively show the pipeline for tremor and dyskinesia. 
+For the second submission, we peformed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterwards, to the prediction in the evaluation. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure ? and ? respectively show the pipeline for tremor and dyskinesia. 
 
 The parameters used are the same as for the first submission, and they are shown in table ?.
 
@@ -240,14 +238,14 @@ For the REAL-PD database, we used the same hyperparameters. However, global norm
 
 ### Submission 3
 
-For the third submission, tsfresh with a hyperparameter search was submitted. At this time, the improvements obtained with the hyperparameter search were much better than the results obtained with the SVR so no fusion was performed. 
+For the third submission, tsfresh with a deeper hyperparameter search was submitted for all subchallenges. At this time, the improvements obtained with the hyperparameter search in Approach 1 in cross-validation were much better than the results obtained Approach 2. 
 
-Some new features were added: 
+Some new features were added to the tsfresh features: 
 - Fast Fourier Transform (FFT) 
 - Features extracted from the absolute value were added (inspired by (2) and (3))
 
 
-For the REAL-PD database, the same prediction CSV file as submission 2 was used. One pitfall we encountered at this stage is that if we used the best set of hyperparameters found on the CIS-PD database, the exact same label was obtained for all the measurement ids of a subject, so that forced us to reuse the hyperparameters from submission 1 and 2. However, the new features were added.
+For the REAL-PD database, the same predictions as submission 2 were used. One pitfall we encountered at this stage is that if we used the best set of hyperparameters found on the CIS-PD database, the exact same label was obtained for all the measurement ids of a subject, so that forced us to reuse the hyperparameters from submission 1 and 2. However, the new features were added.
 
 <table>
   <tr>
@@ -449,9 +447,8 @@ You may also add some discussion on the general performance of your methodology 
 
 🔴TODO: Write the conclusion 
 
-`tsfresh` and `xgboost` provided great results on all three subchallenges of BEATPD. SVR with AutoEncoder features and ivectors sometimes performed well, but could probably be improved further. Balancing the folds well with a multilabel dataset proved to be a challenge and have a considerable impact on the results. 
+Approach 1 (`tsfresh` and `xgboost`) provided our best results on on/off and tremor subchallenges. Approach 2 (SVR with AutoEncoder features and ivectors) performed worse than Approach 1 in cross-validation experiments although fusion between Approach 1 and 2 provide the best results for dyskinesia subchallenge. Balancing the folds well with a multilabel dataset proved to be a challenge and have a considerable impact on the results. 
 
-Further work could be done in exploring [FAST AI](https://ai-fast-track.github.io/timeseries/) to extract time series features, as `tsfresh` already proved to work well. To improve the final score obtained in the challenge, one could also fine-tuned more on the REAL-PD dataset as we focused on the CIS-PD database for this work. Also, we are interested in [CatBoost](https://catboost.ai/docs/concepts/python-quickstart.html), which seems to be competitive to xgboost and sometimes sligthly better. 
 
 # References 
 
