@@ -56,7 +56,7 @@ We tried the following SVRs. `SVR` was used in the second submission, and `SVR P
 
 - `SVR Everyone`: one SVR for all the data, and we added subject information with a one-hot vector. 
 
-For both approaches we perform a 5-fold cross-validation
+For both approaches we performed a 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
 
 # Methods
 
@@ -81,7 +81,7 @@ sub-paragraph for each submission.
 
 After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize signals removing inactivity segments and offset.
 
-To identify and remove inactivity, there are two conditions:
+To identify and remove inactivity, there were two conditions:
 
 - A value needs to be lower than the energy threshold. If `energy_threshold = 10`, then the threshold for each axis will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold. 
 
@@ -92,8 +92,6 @@ In the cross-validation experiments, we analyzed the use of original data, offse
 For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
 
 For the SVR, the best results were obtained on original data and inactivity removed for ON/OFF and tremor, but dyskinesia was obtaining better results with just original data where inactivity was not removed. 
-
-For all the submissions, we focused our work on the CIS-PD database. 
 
 ## Cross-validation with 5-folds 
 
