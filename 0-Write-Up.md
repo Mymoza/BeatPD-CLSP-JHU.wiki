@@ -50,12 +50,6 @@ Approach 2:
 We trained a DNN feature extractor (auto-encoder) to feed an i-vector extractor that provides a single vector per measurement. Then, these i-vectors are employed with a SVR with linear kernel to predict the labels.
 We tried the following SVRs. `SVR` was used in the second submission, and `SVR Per Patient was used in the 4th submission.
 
-- `SVR`: one SVR per subject, sharing the same hyperparameters
-
-- `SVR Per Patient`: one SVR per subject, each model have their own hyperparameters tuned. Our motivation to try this was because we realized the MSE per patient was varying a lot. We thought that choosing the best hyperparameters might lead to overfitting, but it was worth trying considering the data might be very different from one subject to another as labels are very subjective to the subject's perception of the severity of their symptoms.
-
-- `SVR Everyone`: one SVR for all the data, and we added subject information with a one-hot vector. 
-
 For both approaches we performed a 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
 
 # Methods
