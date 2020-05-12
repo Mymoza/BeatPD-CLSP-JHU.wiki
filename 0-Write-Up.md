@@ -53,9 +53,9 @@ Approach 1:
 
 Approach 2:
 We trained a Deep Neural Network based feature extractor (auto-encoder) to feed an i-vector extractor that provides a single vector per measurement. _{🔶Suggested edit: Maybe add a line describing i-vector first? eg: i-vector represents a signal in a compact way with a vector of fixed size, regardless of length of the signal. We trained a Deep Neural Network based feature extractor (auto-encoder) to feed an i-vector extractor and obtain a single vector per measurement)}_. Then, these i-vectors are employed with a SVR with linear kernel to predict the labels. _{🔶Suggested edit: Using i-vectors as features, a SVR with linear kernel is used to predict the labels }_
-We tried the following SVRs. `SVR` was used in the second submission, and `SVR Per Patient was used in the 4th submission.
+We tried the following SVRs. _{🔶Required?}_ `SVR` was used in the second submission, and `SVR Per Patient was used in the 4th submission.
 
-For both approaches we performed a 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
+_{🔶Suggested edit: Due to lack of development dataset, }_ For both approaches we performed a 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
 
 # Methods
 
@@ -76,15 +76,15 @@ sub-paragraph for each submission.
 
 [[/images/features-diagram.png|Different input data used]]
 
-*Figure ?: Different data pre-processing options.*
+*Figure ? _{🔶1}_: Different data pre-processing options.*
 
-After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize signals removing inactivity segments and offset.
+After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize _{🔶normalize or pre-process?}_signals removing inactivity segments and offset.
 
-To identify and remove inactivity, there were two conditions:
+To identify and remove inactivity, there were two conditions: _{🔶needs edit}_
 
-- A value needs to be lower than the energy threshold. If `energy_threshold = 10`, then the threshold for each axis will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold. 
+- Condition 1: A value needs to be lower than the energy threshold. If `energy_threshold = 10`, then the threshold for each axis will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold. 
 
-- The second condition, called `duration_threshold`, represents the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
+- <strike> The second condition </strike> Condition 2: `duration_threshold`, represents the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
 
 In the cross-validation experiments, we analyzed the use of original data, offset removal (high pass filtering) and inactivity removal.
 
@@ -94,7 +94,7 @@ For the SVR, the best results were obtained on original data and inactivity remo
 
 ## Cross-validation with 5-folds 
 
-We empirically decided to do a 5-fold cross-validation per patient. All the measurements of a patient were divided into 5 groups, where we tried to make the groups as balanced as possible, using only on/off as the unique label to balance the groups. In CIS-PD, the subject `1046` did not have any labels for on/off, so tremor was used for that subject. 
+We empirically decided to do a 5-fold cross-validation per patient. All the measurements of a patient were divided into 5 groups, where we tried to make the groups as balanced as possible, using only on/off as the unique label to balance the groups. In CIS-PD, the subject `1046` did not have any labels for on/off, so tremor _{🔶labels? were}_ was used for that subject. 
 
 ## Intermediate submissions 
 
