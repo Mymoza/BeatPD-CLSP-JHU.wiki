@@ -341,7 +341,7 @@ The i-vector used for this 4th submission was extracted/trained (🔴what is the
   </tr>
   <tr>
     <td>Input</td>
-    <td colspan="2">Data</td>
+    <td colspan="2">Data Pre-processing</td>
     <td>Original training data, original training data + inactivity removed<br></td>
   </tr>
   <tr>
