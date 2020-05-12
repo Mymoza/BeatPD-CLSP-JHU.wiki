@@ -18,19 +18,6 @@ We used `tsfresh` to extract timeseries features followed by xgboost with hyperp
 
 # Background/Introduction
 
-```
-(suggested limit 200 words)
-
-Please try to address the following points:
-
-- What is the motivation for your approach?
-  This will include any previous work and observations that you have made about the data
-  to suggest your approach is a good one. Provide the reader with an intuition of how you
-  approached the problem
-- What is the underlying methodology used (e.g., SVM or regression)?
-- Where there any novel approaches taken in regards to feature selection, data imputation, ranking, etc?
-```
-
 For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost classifier, and a second approach is using autoencoder features and i-vector embeddings to characterize the time series and Support Vector Regressor (SVR) to predict the final scores. 
 
 #### Approach 1 - tsfresh-xgboost:
@@ -43,7 +30,7 @@ We trained a Deep Neural Network based feature extractor (auto-encoder) to feed 
 
 Two different SVRs were used: `SVR` was used in the second submission, and `SVR Per Patient` was used in the 4th submission.
 
-Due to lack of development dataset, for both approaches we performed 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
+Due to lack of development dataset, for both approaches, we performed 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
 
 # Methods
 
@@ -51,7 +38,7 @@ Due to lack of development dataset, for both approaches we performed 5-fold cros
 
 [[/images/features-diagram.png|Different input data used]]
 
-*Figure ? _{🔶1}_: Different data pre-processing options.*
+*Figure 1: Different data pre-processing options.*
 
 After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize _{🔶normalize or pre-process?}_signals removing inactivity segments and offset.
 
@@ -159,7 +146,7 @@ We empirically decided to do a 5-fold cross-validation per patient. All the meas
   </tr>
 </table>
 
-*Table ?: Summary of all the experiments for the 4 intermediate rounds of submission.* 
+*Table 1: Summary of all the experiments for the 4 intermediate rounds of submission.* 
 
 
 | Submission  | Series | Features
@@ -169,7 +156,7 @@ We empirically decided to do a 5-fold cross-validation per patient. All the meas
 | 3  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)| +tsfresh(fft(4-34))
 | 4  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
 
-*Table ?: Features used for CIS-PD for the different submissions*
+*Table 2: Features used for CIS-PD for the different submissions*
 
 🔴TODO: Laureano commented When we talk about tsfresh, we don’t specify how many features we are using. At some point we say that we added FFT and “Features extracted from the absolute value”. I thought we were already using most of tsfresh features. This text should be a “recipe” so if anyone wants to replicate our experiments, they can do it. 
 
@@ -177,7 +164,7 @@ We empirically decided to do a 5-fold cross-validation per patient. All the meas
 
 ### Submission 1 
 
-For the first submission, `tsfresh` was used to submit the predictions for all the subchallenges. The hyperparameters were tuned manually. The best hyperparameters chosen for that submission are shown in table ?. 
+For the first submission, `tsfresh` was used to submit the predictions for all the subchallenges. The hyperparameters were tuned manually. The best hyperparameters chosen for that submission are shown in table 3. 
 
 For the REAL-PD database, the hyperparameters used are the ones we found that worked best on CIS-PD.
 
@@ -193,22 +180,22 @@ For the REAL-PD database, the hyperparameters used are the ones we found that wo
 | nthread          	| 12               	|
 | random_state     	| 42               	|
 
-*Table ?: Manual hyperparameters chosen for submission 1 & 2.*
+*Table 3: Manual hyperparameters chosen for submission 1 & 2.*
 
 ### Submission 2  
 
-For the second submission, we performed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterward, to the prediction in the evaluation. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure ? and ? respectively show the pipeline for tremor and dyskinesia. 
+For the second submission, we performed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterward, to the prediction in the evaluation. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure 2 and 3 respectively show the pipeline for tremor and dyskinesia. 
 
-The parameters used are the same as for the first submission, and they are shown in table ?.
+The parameters used are the same as for the first submission, and they are shown in table 3.
 
 [[/images/submission4-pipeline-sub2-tremor.png|Pipeline for tremor in the 2nd submission ]]
 
-*Figure ?: Pipeline for tremor in the 2nd submission*
+*Figure 2: Pipeline for tremor in the 2nd submission*
 _{🔶Add label auto-encoder in figure?}_
 
 [[/images/submission4-pipeline-sub2-dysk.png|Pipeline for dyskinesia in the 2nd submission]]
 
-*Figure ?: Pipeline for dyskinesia in the 2nd submission*
+*Figure 3: Pipeline for dyskinesia in the 2nd submission*
 
 For the first two submissions, we found the best hyperparameters with CIS-PD database and we used the same ones for REAL-PD. 
 
@@ -276,13 +263,13 @@ For the REAL-PD database, the same predictions as submission 2 were used. One pi
   </tr>
 </table>
 
-*Table ?: Gridsearch performed for the hyperparameters of the xgboost for the third submission. The values in bold are the ones that provided the best results on the CIS-PD database.* 
+*Table 4: Gridsearch performed for the hyperparameters of the xgboost for the third submission. The values in bold are the ones that provided the best results on the CIS-PD database.* 
 
 ### Submission 4 
 
 [[/images/submission4-pipeline-sub4-onoff-tremor.png|Pipeline for dyskinesia in the 4th submission]]
 
-*Figure ?: Pipeline of the 4th submission for ON/OFF and tremor.*
+*Figure 4: Pipeline of the 4th submission for ON/OFF and tremor.*
 
 `ON/OFF:` tsfresh+xgboost with per-patient tunning and using training data for stop criterion
 
@@ -304,7 +291,7 @@ Not sure if this is important since it only influence our cross validation resul
 
 *Fig ?: Pipeline of the 4th submission for dyskinesia.*
 
-The i-vector used for this 4th submission was extracted/trained (🔴what is the correct vocabulary -- Laureano? Suggestion: i-vector extractor was trained on original data. @Laureano please correct if wrong) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table (🙋‍♀️ref), but these provided the best results.
+The i-vector used for this 4th submission was extracted/trained (🔴what is the correct vocabulary -- Laureano? Suggestion: i-vector extractor was trained on original data. @Laureano please correct if wrong) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table 5, but these provided the best results.
 
 🧐QUESTION: Not sure if "Hyperparameters is a good word as I'm also talking about data?" 
 
@@ -357,13 +344,13 @@ The i-vector used for this 4th submission was extracted/trained (🔴what is the
   </tr>
 </table>
 
-*Table ?: Gridsearch performed on the hyperparameters for the i-vector and SVR*
+*Table 5: Gridsearch performed on the hyperparameters for the i-vector and SVR*
 
 The SVR Per-Patient tuning predictions are made by training one SVR per subject. However, the hyperparameters for the SVR are tuned for each subject individually, so they have different values for the `C` parameter of the SVR and also a different number of components when PCA is performed. 
 
 To find which configuration is the best for each subject, we compute the weighted final score(*) over the 5 folds for each subject. Then, we choose the configuration that has the lowest weighted final score as the best configuration. 
 
-Initially, we made some experiments with different kernels and epsilon values, but the best results were obtained with a linear kernel and an epsilon of 0.1, so these values are constant in the results reported in the table. The gamma was also set at auto. 
+Initially, we made some experiments with different kernels and epsilon values, but the best results were obtained with a linear kernel and an epsilon of 0.1, so these values are constant in the results reported in table 6. The gamma was also set at auto. 
 
 |            	| PCA<br>Nb of components 	| SVR<br>C 	| Weighted Final Score<br>over the 5 folds 	|
 |------------	|:-----------------------:	|:--------:	|:----------------------------------------:	|
@@ -379,7 +366,7 @@ Initially, we made some experiments with different kernels and epsilon values, b
 | 1048     	|           650              	|     0.2     	|         0.4505302952804157 |
 | 1049     	|           250              	|     0.2     	|         0.4001809543831368 |
 
-*Table ?: Best hyperparameters for each subject found on dysk_orig_auto60* 
+*Table 6: Best hyperparameters for each subject found on dysk_orig_auto60* 
 
 For REAL-PD, we performed a gridsearch and applied global normalization. Unlike CIS-PD, there was no per-patient tuning. We tried to tuned the best parameters for each task and each subtype (phone_accelerometer, watch_accelerometer, watch_gyroscope), but the best results overall were obtained with tremor and watch_gyroscope. So we used those parameters across the three tasks and subtypes hoping for better generalization. 
 
@@ -397,7 +384,7 @@ For REAL-PD, we performed a gridsearch and applied global normalization. Unlike 
 | reg_lambda     	| 50.0               	|
 | n_estimators     	| 100               	|
 
-*Table ?: Hyperparameters used for REAL-PD in the 4th submission, for all tasks and all subtasks.*
+*Table 7: Hyperparameters used for REAL-PD in the 4th submission, for all tasks and all subtasks.*
 
 
 ### Final Submission 
