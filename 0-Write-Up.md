@@ -1,10 +1,4 @@
-# tsfresh, xgboost and SVRs to predict PD medication status, tremor and dyskinesia severity 
-
-🔴TODO:  Any title idea? I'm never good for titles... Check these <br>
-Idea 1 - {Predicting Parkinson's medication status, and severity of tremor and dyskinesia}
-Idea 2 - {Predicting Parkinson's medication status, and severity of tremor and dyskinesia using tsfresh, xgboost and SVRs}
-Idea 3 - {Predicting Parkinson's medication status, and severity of tremor and dyskinesia from wearable devices}
-Idea 4 - {Predicting Parkinson's medication status, and severity of tremor and dyskinesia from wearable devices. using tsfresh, xgboost and SVRs}
+# Predicting Parkinson's medication status, and severity of tremor and dyskinesia from wearable devices using tsfresh, xgboost and SVRs
 
 Team: JHU-CLSP 
 
@@ -14,20 +8,11 @@ Team: JHU-CLSP
 - Sonal Joshi <sup>1</sup>
 - Laureano Moro-Velazquez <sup>1</sup>
 
-Affiliations
-
-🔴TODO: I'm not sure how to write the affiliations well 
-
 <sup>1</sup> Johns Hopkins University
 <sup>2</sup> ÉTS Montreal 
 <sup>*</sup> Work done as visiting student at Johns Hopkins University
 
 # Summary Sentence
-```
-(suggested limit 30 words)
-
-Include 1 short sentence description of your method that can be used in a main text table.
-```
 
 We used `tsfresh` to extract timeseries features followed by xgboost with hyperparameter search to predict the on/off status, and the severity of tremor. For dyskinesia we prepared a fusion of scores between `tsfresh` with xgboost and autoencoder-ivector-svr.
 
@@ -48,30 +33,20 @@ Please try to address the following points:
 
 For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost classifier, and a second approach is using autoencoder features and i-vector embeddings to characterize the time series and Support Vector Regressor (SVR) to predict the final scores. 
 
-Approach 1:
-`tsfresh` is used before similar challenges (2) _{🔶Ref missing?}_. It extracts statistical data from the signal and it  <strike> had a lot of success before </strike> has been successfully applied on similar tasks . We choose `xgboost` because it is **good at handling tabular data coming from `tsfresh` data extraction  _{🔶Required?}_. Also decision trees can select important features and combine them to make strong predictions.
+#### Approach 1 - tsfresh-xgboost:
 
-Approach 2:
-We trained a Deep Neural Network based feature extractor (auto-encoder) to feed an i-vector extractor that provides a single vector per measurement. _{🔶Suggested edit: Maybe add a line describing i-vector first? eg: i-vector represents a signal in a compact way with a vector of fixed size, regardless of length of the signal. We trained a Deep Neural Network based feature extractor (auto-encoder) to feed an i-vector extractor and obtain a single vector per measurement)}_. Then, these i-vectors are employed with a SVR with linear kernel to predict the labels. _{🔶Suggested edit: Using i-vectors as features, a SVR with linear kernel is used to predict the labels }_
-We tried the following SVRs. _{🔶Required?}_ `SVR` was used in the second submission, and `SVR Per Patient was used in the 4th submission.
+`tsfresh` is used before similar challenges (2) _{🔶Ref missing?}_. It extracts statistical data from the signal and it has been successfully applied on similar tasks. We choose `xgboost` because it is **good at handling tabular data coming from `tsfresh` data extraction  _{🔶Required?}_. Also, decision trees can select important features and combine them to make strong predictions.
 
-_{🔶Suggested edit: Due to lack of development dataset, }_ For both approaches we performed a 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
+#### Approach 2 - Autoencoder-ivectors-SVR:
+
+We trained a Deep Neural Network based feature extractor (auto-encoder) to feed an i-vector extractor that provides a single vector per measurement. _{🔶Suggested edit: Maybe add a line describing i-vector first? eg: i-vector represents a signal in a compact way with a vector of fixed size, regardless of length of the signal. We trained a Deep Neural Network-based feature extractor (auto-encoder) to feed an i-vector extractor and obtain a single vector per measurement)}_. Then, these i-vectors are employed with a SVR with linear kernel to predict the labels. _{🔶Suggested edit: Using i-vectors as features, a SVR with linear kernel is used to predict the labels }_
+
+Two different SVRs were used: `SVR` was used in the second submission, and `SVR Per Patient` was used in the 4th submission.
+
+Due to lack of development dataset, for both approaches we performed 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
 
 # Methods
 
-```
-(suggested limit 800 words)
-
-The methods should cover a full description of your methods so a reader can reproduce them.
-Please cover how you processed the data, if any data was imputed or manipulated in any way
-(e.g., you mapped data onto pathways or combined different datasets), the underlying algorithm,
-any modifications to the underlying method of importance, the incorporation of outside data, and
-the approach to predict submitted data.
-
-If you submitted multiple predictions, please specify which is the difference among them
-(e.g. only parameters tuning or different algorithms). If needed, you can decide to write one
-sub-paragraph for each submission.
-```
 ## Data Pre-processing  
 
 [[/images/features-diagram.png|Different input data used]]
@@ -82,13 +57,13 @@ After observing plots of the different signals, we could observe that some measu
 
 To identify and remove inactivity, there were two conditions: _{🔶needs edit}_
 
-- Condition 1: A value needs to be lower than the energy threshold. If `energy_threshold = 10`, then the threshold for each axis will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold. 
+- **Condition 1:** A value needs to be lower than the energy threshold. If `energy_threshold = 10`, then the threshold for each axis will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold. 
 
-- <strike> The second condition </strike> Condition 2: `duration_threshold`, represents the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
+- **Condition 2:** `duration_threshold`, represents the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
 
 In the cross-validation experiments, we analyzed the use of original data, offset removal (high pass filtering) and inactivity removal.
 
-For tsfresh and xgboost, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
+For tsfresh and xgboost _{🔶should I replace these with Approach 1?}_, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
 
 For the SVR, the best results were obtained on original data and inactivity removed for ON/OFF and tremor, but dyskinesia was obtaining better results with just original data where inactivity was not removed. 
 
@@ -440,22 +415,12 @@ For the final submission, we submitted:
 
 # Conclusion/Discussion
 
-```
-(suggested limit 200 words)
-
-This section should include a short summary and any insights gained during the algorithm.
-For example, which dataset was most informative? You can include future directions.
-You may also add some discussion on the general performance of your methodology (if you wish) and if there were pitfalls, what are they?
-```
-
-🔴TODO: Write the conclusion 
-
 Approach 1 (`tsfresh` and `xgboost`) provided our best results on on/off and tremor subchallenges. Approach 2 (SVR with AutoEncoder features and i-vectors) performed worse than Approach 1 in cross-validation experiments although fusion between Approach 1 and 2 provide the best results for dyskinesia subchallenge. Balancing the folds well with a multilabel dataset proved to be a challenge and have a considerable impact on the results. 
 
 
 # References 
 
-1. Christ, M., Braun, N., Neuffer, J., & Kempa-Liehr, A. W. (2018). Time series feature extraction on basis of scalable hypothesis tests (tsfresh–a python package). Neurocomputing, 307, 72-77. 
+1. Christ, M., Braun, N., Neuffer, J. and Kempa-Liehr A.W. (2018). Time Series FeatuRe Extraction on basis of Scalable Hypothesis tests (tsfresh -- A Python package). Neurocomputing 307 (2018) 72-77, doi:10.1016/j.neucom.2018.03.067. [GitHub](https://github.com/blue-yonder/tsfresh)
 
 2. Wang, J., Song, X., & Farahi, A. Parkinson’s Disease Digital Biomarker DREAM Challenge. [Paper](https://www.biorxiv.org/content/10.1101/2020.01.13.904722v2.full) - [Challenge website](http://dreamchallenges.org/project/parkinsons-disease-digital-biomarker-dream-challenge/) - [Poster](http://midwestbigdatahub.org/wp-content/uploads/2017/09/Parkinson-DREAM-challenge-Poster.pdf).
 
@@ -465,99 +430,8 @@ Approach 1 (`tsfresh` and `xgboost`) provided our best results on on/off and tre
 
 `Please list all author’s contributions`
 
-- Marie-Philippe Gill: Data preparation, SVR experiments, write-up, GitHub 
-- Nanxin Chen: tsfresh 
+- Marie-Philippe Gill: Data pre-processing, Approach 2 (autoencoder-ivectors-svr), write-up, GitHub README
+- Nanxin Chen: Approach 1 (tsfresh + xgboost)
 - Saurabhchand Bhati: AutoEncoder, LSTM experiments 
-- Sonal Joshi: activity detection (🧐 The one I did wasn't used. Maybe it's better to attribute this contribution to Marie and remove my name)
+- Sonal Joshi: Activity detection, Documentation edits 
 - Laureano Moro-Velazquez: MFCC, i-vectors, supervision 
-
-
-# Removed info 
-
-| Hyperparameters  	| Values           	|
-|------------------	|------------------	|
-| objective        	| reg:squarederror 	|
-| silent       	        | False               	|
-| max_depth        	| 2                	|
-| learning_rate    	| 0.3             	|
-| subsample        	| 1.0              	|
-| colsample_bytree 	| 0.8              	|
-| colsample_bylevel     | 0.5                	|
-| min_child_weight 	| 0.5                	|
-| gamma 	        | 1.0                	|
-| reg_lambda 	        | 100.0                	|
-| n_estimators 	        | 100                	|
-
-*Table ?: Best hyperparameters found with CIS-PD for submission 3.*
-
-<table>
-  <tr>
-    <th></th>
-    <th><span style="font-weight:bold">Submission</span></th>
-    <th>Train Final Score</th>
-    <th><span style="font-weight:bold">Test Final Score</span></th>
-  </tr>
-  <tr>
-    <td rowspan="4">On/Off</td>
-    <td>1</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>2</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>3</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>4</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td rowspan="4">Tremor</td>
-    <td>1</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>2</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>3</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>4</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td rowspan="4">Dyskinesia</td>
-    <td>1</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>2</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>3</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>4</td>
-    <td></td>
-    <td></td>
-  </tr>
-</table>
