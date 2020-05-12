@@ -190,14 +190,17 @@ The pipeline for on/off is shown on Figure ?. For tremor and dyskinesia, a fusio
 
 The parameters used are the same as for the first submission, and they are shown in table 3.
 
-🔴 TODO: Add picture of the ON/OFF pipeline 
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-onoff-pipeline.png|Pipeline for on/off in the 2nd submission]]
 
-[[/images/submission4-pipeline-sub2-tremor.png|Pipeline for tremor in the 2nd submission ]]
+*Figure 2: Pipeline for on/off in the 2nd submission*
+
+🔴 TODO:Update all figures number
+
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-tremor-pipeline.png|Pipeline for tremor in the 2nd submission ]]
 
 *Figure 2: Pipeline for tremor in the 2nd submission*
-_{🔶Add label auto-encoder in figure?}_
 
-[[/images/submission4-pipeline-sub2-dysk.png|Pipeline for dyskinesia in the 2nd submission]]
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-dysk-pipeline.png|Pipeline for dyskinesia in the 2nd submission]]
 
 *Figure 3: Pipeline for dyskinesia in the 2nd submission*
 
@@ -271,7 +274,7 @@ For the REAL-PD database, the same predictions as submission 2 were used. One pi
 
 ### Submission 4 
 
-[[/images/submission4-pipeline-sub4-onoff-tremor.png|Pipeline for dyskinesia in the 4th submission]]
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub4-onoff-tremor-pipeline.png|Pipeline for ON/OFF and tremor in the 4th submission]]
 
 *Figure 4: Pipeline of the 4th submission for ON/OFF and tremor.*
 
@@ -289,7 +292,7 @@ For the REAL-PD database, the same predictions as submission 2 were used. One pi
 
 Per-patient tuning uses different hyperparameter for different patient. Those hyperparameters come from the grid search based on our k-fold split for each patient. 
 
-[[/images/submission4-pipeline-sub4-dysk.png|Pipeline for dyskinesia in the 4th submission]]
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub4-dysk-pipeline.png|Pipeline for dyskinesia in the 4th submission]]
 
 *Fig ?: Pipeline of the 4th submission for dyskinesia.*
 
