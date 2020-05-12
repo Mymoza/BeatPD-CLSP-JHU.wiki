@@ -184,9 +184,13 @@ For the REAL-PD database, the hyperparameters used are the ones we found that wo
 
 ### Submission 2  
 
-For the second submission, we performed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterward, to the prediction in the evaluation. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure 2 and 3 respectively show the pipeline for tremor and dyskinesia. 
+For the second submission, we performed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterward, to the prediction in the evaluation.
+
+The pipeline for on/off is shown on Figure ?. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure 2 and 3 respectively show the pipeline for tremor and dyskinesia. 
 
 The parameters used are the same as for the first submission, and they are shown in table 3.
+
+🔴 TODO: Add picture of the ON/OFF pipeline 
 
 [[/images/submission4-pipeline-sub2-tremor.png|Pipeline for tremor in the 2nd submission ]]
 
@@ -270,6 +274,8 @@ For the REAL-PD database, the same predictions as submission 2 were used. One pi
 [[/images/submission4-pipeline-sub4-onoff-tremor.png|Pipeline for dyskinesia in the 4th submission]]
 
 *Figure 4: Pipeline of the 4th submission for ON/OFF and tremor.*
+
+🔴TODO: Add Per Patient tuning in the figure there. It's not correct. 
 
 `ON/OFF:` tsfresh+xgboost with per-patient tunning and using training data for stop criterion
 
