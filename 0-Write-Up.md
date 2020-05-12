@@ -1,6 +1,10 @@
 # tsfresh, xgboost and SVRs to predict PD medication status, tremor and dyskinesia severity 
 
-🔴TODO:  Any title idea? I'm never good for titles
+🔴TODO:  Any title idea? I'm never good for titles 
+Idea 1 - {Predicting Parkinson's medication status, and severity of tremor and dyskinesia}
+Idea 2 - {Predicting Parkinson's medication status, and severity of tremor and dyskinesia using tsfresh, xgboost and SVRs}
+Idea 3 - {Predicting Parkinson's medication status, and severity of tremor and dyskinesia from wearable devices}
+Idea 4 - {Predicting Parkinson's medication status, and severity of tremor and dyskinesia from wearable devices. using tsfresh, xgboost and SVRs}
 
 Team: JHU-CLSP 
 
