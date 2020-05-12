@@ -8,7 +8,7 @@ Idea 4 - {Predicting Parkinson's medication status, and severity of tremor and d
 
 Team: JHU-CLSP 
 
-- Marie-Philippe Gill <sup>1,2</sup>
+- Marie-Philippe Gill <sup>1<sup>*</sup>,2</sup>
 - Nanxin Chen <sup>1</sup>
 - Saurabhchand Bhati <sup>1</sup>
 - Sonal Joshi <sup>1</sup>
@@ -18,9 +18,9 @@ Affiliations
 
 🔴TODO: I'm not sure how to write the affiliations well 
 
-\* ÉTS Montreal 
-
-
+<sup>1</sup> Johns Hopkins University
+<sup>2</sup> ÉTS Montreal 
+<sup>*</sup> Work done as visiting student at Johns Hopkins University
 
 # Summary Sentence
 ```
