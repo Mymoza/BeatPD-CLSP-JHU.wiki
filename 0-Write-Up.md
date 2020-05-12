@@ -329,7 +329,7 @@ Not sure if this is important since it only influence our cross validation resul
 
 *Fig ?: Pipeline of the 4th submission for dyskinesia.*
 
-The ivector used for this 4th submission was extracted/trained (🔴what is the correct vocabulary -- Laureano?) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table (🙋‍♀️ref), but these provided the best results.
+The i-vector used for this 4th submission was extracted/trained (🔴what is the correct vocabulary -- Laureano? Suggestion: i-vector extractor was trained on original data. @Laureano please correct if wrong) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table (🙋‍♀️ref), but these provided the best results.
 
 🧐QUESTION: Not sure if "Hyperparameters is a good word as I'm also talking about data?" 
 
@@ -345,7 +345,7 @@ The ivector used for this 4th submission was extracted/trained (🔴what is the 
     <td>Original training data, original training data + inactivity removed<br></td>
   </tr>
   <tr>
-    <td>ivector</td>
+    <td>i-vector</td>
     <td colspan="2"><span style="font-weight:400;font-style:normal">Dimension</span></td>
     <td>350, 400, 450, 500, 550, 600, 650, 700</td>
   </tr>
@@ -450,7 +450,7 @@ You may also add some discussion on the general performance of your methodology 
 
 🔴TODO: Write the conclusion 
 
-Approach 1 (`tsfresh` and `xgboost`) provided our best results on on/off and tremor subchallenges. Approach 2 (SVR with AutoEncoder features and ivectors) performed worse than Approach 1 in cross-validation experiments although fusion between Approach 1 and 2 provide the best results for dyskinesia subchallenge. Balancing the folds well with a multilabel dataset proved to be a challenge and have a considerable impact on the results. 
+Approach 1 (`tsfresh` and `xgboost`) provided our best results on on/off and tremor subchallenges. Approach 2 (SVR with AutoEncoder features and i-vectors) performed worse than Approach 1 in cross-validation experiments although fusion between Approach 1 and 2 provide the best results for dyskinesia subchallenge. Balancing the folds well with a multilabel dataset proved to be a challenge and have a considerable impact on the results. 
 
 
 # References 
@@ -468,8 +468,8 @@ Approach 1 (`tsfresh` and `xgboost`) provided our best results on on/off and tre
 - Marie-Philippe Gill: Data preparation, SVR experiments, write-up, GitHub 
 - Nanxin Chen: tsfresh 
 - Saurabhchand Bhati: AutoEncoder, LSTM experiments 
-- Sonal Joshi: activity detection
-- Laureano Moro-Velazquez: MFCC, ivectors, supervision 
+- Sonal Joshi: activity detection (🧐 The one I did wasn't used. Maybe it's better to attribute this contribution to Marie and remove my name)
+- Laureano Moro-Velazquez: MFCC, i-vectors, supervision 
 
 
 # Removed info 
