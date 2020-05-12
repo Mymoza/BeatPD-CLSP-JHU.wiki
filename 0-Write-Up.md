@@ -226,9 +226,10 @@ For the second submission, we performed a label normalization for all subchallen
 
 The parameters used are the same as for the first submission, and they are shown in table ?.
 
-[[/images/submission4-pipeline-sub2-tremor.png|Pipeline for tremor in the 2nd submission _{🔶Add label auto-encoder in figure?}_]]
+[[/images/submission4-pipeline-sub2-tremor.png|Pipeline for tremor in the 2nd submission ]]
 
 *Figure ?: Pipeline for tremor in the 2nd submission*
+_{🔶Add label auto-encoder in figure?}_
 
 [[/images/submission4-pipeline-sub2-dysk.png|Pipeline for dyskinesia in the 2nd submission]]
 
