@@ -283,17 +283,13 @@ For the REAL-PD database, the same predictions as submission 2 were used. One pi
 
 Per-patient tuning uses different hyperparameter for different patient. Those hyperparameters come from the grid search based on our k-fold split for each patient. 
 
-🔴TODO: Explain what is training data for stop criterion. Can someone help me out? 
-
-Not sure if this is important since it only influence our cross validation results. For evaluation data we can only do this.
-
 [[/images/submission4-pipeline-sub4-dysk.png|Pipeline for dyskinesia in the 4th submission]]
 
 *Fig ?: Pipeline of the 4th submission for dyskinesia.*
 
 The i-vector used for this 4th submission was extracted/trained (🔴what is the correct vocabulary -- Laureano? Suggestion: i-vector extractor was trained on original data. @Laureano please correct if wrong) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table 5, but these provided the best results.
 
-🧐QUESTION: Not sure if "Hyperparameters is a good word as I'm also talking about data?" 
+🔴 QUESTION: Not sure if "Hyperparameters is a good word as I'm also talking about data?" 
 
 <table>
   <tr>
