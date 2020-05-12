@@ -411,8 +411,6 @@ Approach 1 (`tsfresh` and `xgboost`) provided our best results on on/off and tre
 
 # Authors Statement
 
-`Please list all author’s contributions`
-
 - Marie-Philippe Gill: Data pre-processing, Approach 2 (autoencoder-ivectors-svr), write-up, GitHub README
 - Nanxin Chen: Approach 1 (tsfresh + xgboost)
 - Saurabhchand Bhati: AutoEncoder, LSTM experiments 
