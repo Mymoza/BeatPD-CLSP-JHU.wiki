@@ -1,5 +1,5 @@
 ## MFCC 
-`cd kaldi/egs/beatPDivec/*/exp/ivectors_Training_Fold0/ivector.scp`
+`cd <path-to-kaldi>/kaldi/egs/beatPDivec/*/exp/ivectors_Training_Fold0/ivector.scp`
 - `/v1/*/*/ivector.scp`:  on/off using the x axis and 20 mfcc
 
 - `v1_3ax/exp3x/` : on/off using the three axis and 10 mfcc 
