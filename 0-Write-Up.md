@@ -11,6 +11,7 @@ Team: JHU-CLSP
 - Laureano Moro-Velazquez
 
 Affiliations
+
 🔴TODO: I'm not sure how to write the affiliations well 
 
 \* ÉTS Montreal 
@@ -191,6 +192,9 @@ We empirically decided to do a 5-fold cross-validation per patient. All the meas
 
 *Table ?: Features used for CIS-PD for the different submissions*
 
+🔴TODO: Laureano commented When we talk about tsfresh, we don’t specify how many features we are using. At some point we say that we added FFT and “Features extracted from the absolute value”. I thought we were already using most of tsfresh features. This text should be a “recipe” so if anyone wants to replicate our experiments, they can do it. 
+
+🔴 Nanxin, what's the difference between tsfresh at submission 1 and +tsfresh(fft(4-34)) ? Is it because previously we were using all features except those ones? 
 
 ### Submission 1 
 
@@ -214,7 +218,7 @@ For the REAL-PD database, the hyperparameters used are the ones we found that wo
 
 ### Submission 2  
 
-For the second submission, we peformed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterwards, to the prediction in the evaluation. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure ? and ? respectively show the pipeline for tremor and dyskinesia. 
+For the second submission, we performed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterward, to the prediction in the evaluation. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure ? and ? respectively show the pipeline for tremor and dyskinesia. 
 
 The parameters used are the same as for the first submission, and they are shown in table ?.
 
