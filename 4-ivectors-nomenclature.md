@@ -1,7 +1,3 @@
-# Where are the i-vectors? 
-
-
-
 ## MFCC 
 `cd kaldi/egs/beatPDivec/*/exp/ivectors_Training_Fold0/ivector.scp`
 - `/v1/*/*/ivector.scp`:  on/off using the x axis and 20 mfcc
