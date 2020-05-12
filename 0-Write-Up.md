@@ -49,10 +49,10 @@ Please try to address the following points:
 For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost classifier, and a second approach is using autoencoder features and i-vector embeddings to characterize the time series and Support Vector Regressor (SVR) to predict the final scores. 
 
 Approach 1:
-`tsfresh` is used before similar challenges (2){🔶Ref missing?}. It extracts statistical data from the signal and it had a lot of success before on similar tasks. We choose `xgboost` because it is good at handling tabular data coming from `tsfresh` data extraction. Also decision trees can select important features and combine them to make strong predictions.
+`tsfresh` is used before similar challenges (2) _{🔶Ref missing?}_. It extracts statistical data from the signal and it  <strike> had a lot of success before </strike> has been successfully applied on similar tasks . We choose `xgboost` because it is **good at handling tabular data coming from `tsfresh` data extraction  _{🔶Required?}_. Also decision trees can select important features and combine them to make strong predictions.
 
 Approach 2:
-We trained a DNN feature extractor (auto-encoder) to feed an i-vector extractor that provides a single vector per measurement. Then, these i-vectors are employed with a SVR with linear kernel to predict the labels.
+We trained a Deep Neural Network based feature extractor (auto-encoder) to feed an i-vector extractor that provides a single vector per measurement. _{🔶Suggested edit: Maybe add a line describing i-vector first? eg: i-vector represents a signal in a compact way with a vector of fixed size, regardless of length of the signal. We trained a Deep Neural Network based feature extractor (auto-encoder) to feed an i-vector extractor and obtain a single vector per measurement)}_. Then, these i-vectors are employed with a SVR with linear kernel to predict the labels. _{🔶Suggested edit: Using i-vectors as features, a SVR with linear kernel is used to predict the labels }_
 We tried the following SVRs. `SVR` was used in the second submission, and `SVR Per Patient was used in the 4th submission.
 
 For both approaches we performed a 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
