@@ -1,6 +1,6 @@
-This page only gives a reference about what folders can be in the data directory and what they contains.
+This page describes thoroughly all files in the data directory.
 
-It was listed thoroughly for CIS-PD database, but you can image that REAL-PD contains all the similar folders as well. 
+Please note that we have described it for CIS-PD database, and the same can be extended to  REAL-PD database.
 
 ```
 |--cis-pd.ancillary_data : 352 extra files given by the challenge. 
