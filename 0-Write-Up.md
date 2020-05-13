@@ -291,9 +291,7 @@ For the REAL-PD database, the same predictions as submission 2 were used. One pi
 - tsfresh with per-patient tunning and using training data for stop criterion
 - i-vectors with SVR per-patient tunning
 
-🔴TODO: Explain what is the different between tsfresh and tsfresh with per-patient tuning 
-
-Per-patient tuning uses different hyperparameter for different patient. Those hyperparameters come from the grid search based on our k-fold split for each patient. 
+Note: The difference between tsfresh and tsfresh with per-patient tuning is that the later uses different hyperparameter for different patient. Those hyperparameters come from the grid search based on our k-fold split for each patient. 
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub4-dysk-pipeline.png|Pipeline for dyskinesia in the 4th submission]]
 
