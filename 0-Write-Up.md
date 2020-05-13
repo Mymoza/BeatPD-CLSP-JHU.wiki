@@ -299,14 +299,15 @@ Per-patient tuning uses different hyperparameter for different patient. Those hy
 
 *Fig 7: Pipeline of the 4th submission for dyskinesia.*
 
-The i-vector used for this 4th submission was extracted/trained (🔴what is the correct vocabulary -- Laureano? Suggestion: i-vector extractor was trained on original data. @Laureano please correct if wrong) on training original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table 5, but these provided the best results.
-
+The i-vector used for this 4th submission i-vector extractor was trained on original data and was of dimension 650. The autoencoder was with 60 features and a frame length of 400. We experimented with different values as shown in table 5, but these provided the best results.
+<!--
 🔴 QUESTION: Not sure if "Hyperparameters is a good word as I'm also talking about data?" 
-
+Sonal changed it to Parameter
+-->
 <table>
   <tr>
     <th></th>
-    <th colspan="2"><span style="font-weight:400;font-style:normal">Hyperparameters</span></th>
+    <th colspan="2"><span style="font-weight:400;font-style:normal">Parameter</span></th>
     <th>Values</th>
   </tr>
   <tr>
