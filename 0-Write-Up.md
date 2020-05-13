@@ -22,15 +22,15 @@ For the duration of the challenge, we were exploring in parallel two approaches:
 
 #### Approach 1 - tsfresh-xgboost:
 
-`tsfresh` is used before similar challenges (2) _{🔶Ref missing?}_. It extracts statistical data from the signal and it has been successfully applied on similar tasks. We choose `xgboost` because it is **good at handling tabular data coming from `tsfresh` data extraction  _{🔶Required?}_. Also, decision trees can select important features and combine them to make strong predictions.
+`tsfresh` [1] was used before in similar challenges [2]. It extracts statistical data from the signal and it has been successfully applied on similar tasks. We choose `xgboost` because it is **good at handling tabular data coming from `tsfresh` data extraction  _{🔶Required?}_. Also, decision trees can select important features and combine them to make strong predictions.
 
 #### Approach 2 - Autoencoder-ivectors-SVR:
 
-We trained a Deep Neural Network based feature extractor (auto-encoder) to feed an i-vector extractor that provides a single vector per measurement. _{🔶Suggested edit: Maybe add a line describing i-vector first? eg: i-vector represents a signal in a compact way with a vector of fixed size, regardless of length of the signal. We trained a Deep Neural Network-based feature extractor (auto-encoder) to feed an i-vector extractor and obtain a single vector per measurement)}_. Then, these i-vectors are employed with a SVR with linear kernel to predict the labels. _{🔶Suggested edit: Using i-vectors as features, a SVR with linear kernel is used to predict the labels }_
+We trained a Deep Neural Network-based feature extractor (auto-encoder) to feed an i-vector extractor that provides a single vector per measurement. _{🔶Suggested edit: Maybe add a line describing i-vector first? eg: i-vector represents a signal in a compact way with a vector of fixed size, regardless of the length of the signal. We trained a Deep Neural Network-based feature extractor (auto-encoder) to feed an i-vector extractor and obtain a single vector per measurement)}_. Then, these i-vectors are employed with a SVR with linear kernel to predict the labels. _{🔶Suggested edit: Using i-vectors as features, a SVR with linear kernel is used to predict the labels }_
 
 Two different SVRs were used: `SVR` was used in the second submission, and `SVR Per Patient` was used in the 4th submission.
 
-Due to lack of development dataset, for both approaches, we performed 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
+Due to a lack of development dataset, for both approaches, we performed 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
 
 # Methods
 
@@ -38,25 +38,31 @@ Due to lack of development dataset, for both approaches, we performed 5-fold cro
 
 [[/images/features-diagram.png|Different input data used]]
 
-*Figure 1: Different data pre-processing options.*
+*Figure ?: Different data pre-processing options.*
 
-After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize _{🔶normalize or pre-process?}_signals removing inactivity segments and offset.
+After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize _{🔶normalize or pre-process?}_ the signals by removing inactivity segments and offset.
 
-To identify and remove inactivity, there were two conditions: _{🔶needs edit}_
+[[/images/features-diagram.png|Different input data used]]
 
-- **Condition 1:** A value needs to be lower than the energy threshold. If `energy_threshold = 10`, then the threshold for each axis will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold. 
+*Figure ?: Steps and parameters to create inactivity masks that allow inactivity removal.*
 
-- **Condition 2:** `duration_threshold`, represents the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
+🔴 Sonal said this following part needed edit. I made some changes. Is it better? 
 
-In the cross-validation experiments, we analyzed the use of original data, offset removal (high pass filtering) and inactivity removal.
+The offset was removed using a high pass filter. Then, we identified and removed inactivity by creating masks. These steps are explained in figure ?. For a segment to be identified as inactivity, two conditions needed to be met: 
 
-For tsfresh and xgboost _{🔶should I replace these with Approach 1?}_, the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
+- **Condition 1:** `energy_threshold` is the value of energy above which the frame is considered to have activity. It is a percentage of the maximum energy level recorded in the measurement. For example, if `energy_threshold = 10`, then the threshold for each axis of the accelerometer will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold.  
 
-For the SVR, the best results were obtained on original data and inactivity removed for ON/OFF and tremor, but dyskinesia was obtaining better results with just original data where inactivity was not removed. 
+- **Condition 2:** `duration_threshold` is the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
+
+In the cross-validation experiments, we analyzed the use of original data, offset removal (high pass filtering), and inactivity removal.
+
+For approach 1 (tsfresh and xgboost), the data used was always the original one where inactivity was not removed. Some experiments were made when inactivity was removed, but they didn't provide better results. However, we didn't perform a gridsearch on the inactivity removed data, so maybe that could provide some improvements. 
+
+For the second approach (autoencoder-i-vectors-SVR), the best results were obtained on original data and inactivity removed for ON/OFF and tremor, but dyskinesia was obtaining better results with just original data where inactivity was not removed. 
 
 ## Cross-validation with 5-folds 
 
-We empirically decided to do a 5-fold cross-validation per patient. All the measurements of a patient were divided into 5 groups, where we tried to make the groups as balanced as possible, using only on/off as the unique label to balance the groups. In CIS-PD, the subject `1046` did not have any labels for on/off, so tremor _{🔶labels? were}_ was used for that subject. 
+We empirically decided to do a 5-fold cross-validation per patient. All the measurements of a subject were divided into 5 groups, where we tried to make the groups as balanced as possible, using only on/off as the unique label to balance the groups. In CIS-PD, the subject `1046` did not have any labels for on/off, so tremor labels were used for that subject. 
 
 ## Intermediate submissions 
 
@@ -194,7 +200,7 @@ The parameters used are the same as for the first submission, and they are shown
 
 *Figure 2: Pipeline for on/off in the 2nd submission*
 
-🔴 TODO:Update all figures number
+🔴 TODO: Update all figures number
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-tremor-pipeline.png|Pipeline for tremor in the 2nd submission ]]
 
