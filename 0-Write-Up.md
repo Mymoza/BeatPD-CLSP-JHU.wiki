@@ -49,9 +49,9 @@ After observing plots of the different signals, we could observe that some measu
 
 The offset was removed using a high pass filter. Then, we identified and removed inactivity by creating masks. These steps are explained in figure 2. For a segment to be identified as inactivity, two conditions needed to be met: 
 
-- **Condition 1 `energy_of_measurement < energy_threshold`:** `energy_threshold` is the value of energy above which the frame is considered to have activity. It is a percentage of the maximum energy level recorded in the measurement. For example, if `energy_threshold = 10`, then the threshold for each axis of the accelerometer will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold.  
+- **Condition 1 **`energy_of_measurement < energy_threshold`: `energy_threshold` is the value of energy above which the frame is considered to have activity. It is a percentage of the maximum energy level recorded in the measurement. For example, if `energy_threshold = 10`, then the threshold for each axis of the accelerometer will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold.  
 
-- **Condition 2:** `duration_of_inactivity > duration_threshold` is the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
+- **Condition 2:** `duration_of_inactivity > duration_threshold`: is the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
 
 In the cross-validation experiments, we analyzed the use of original data, offset removal (high pass filtering), and inactivity removal.
 
@@ -191,7 +191,7 @@ For the REAL-PD database, the hyperparameters used are the ones we found that wo
 
 For the second submission, we performed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterward, to the prediction in the evaluation.
 
-The pipeline for on/off is shown on Figure 3. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure ? and ? respectively show the pipeline for tremor and dyskinesia. 
+The pipeline for on/off is shown on Figure 3. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure 4 and 5 respectively show the pipeline for tremor and dyskinesia. 
 
 The parameters used are the same as for the first submission, and they are shown in table 3.
 
@@ -219,7 +219,7 @@ For the third submission, tsfresh with a deeper hyperparameter search was submit
 
 Some new features were added to the tsfresh features: 
 - Fast Fourier Transform (FFT) 
-- Features extracted from the absolute value were added (inspired by (2) and (3))
+- Features extracted from the absolute value were added (inspired by [2] and [3])
 
 
 For the REAL-PD database, the same predictions as submission 2 were used. One pitfall we encountered at this stage is that if we used the best set of hyperparameters found on the CIS-PD database, the exact same label was obtained for all the measurement ids of a subject, so that forced us to reuse the hyperparameters from submission 1 and 2. However, the new features were added.
@@ -415,11 +415,11 @@ Approach 1 (`tsfresh` and `xgboost`) provided our best results on on/off and tre
 
 # References 
 
-1. Christ, M., Braun, N., Neuffer, J. and Kempa-Liehr A.W. (2018). Time Series FeatuRe Extraction on basis of Scalable Hypothesis tests (tsfresh -- A Python package). Neurocomputing 307 (2018) 72-77, doi:10.1016/j.neucom.2018.03.067. [GitHub](https://github.com/blue-yonder/tsfresh)
+[1] Christ, M., Braun, N., Neuffer, J. and Kempa-Liehr A.W. (2018). Time Series FeatuRe Extraction on basis of Scalable Hypothesis tests (tsfresh -- A Python package). Neurocomputing 307 (2018) 72-77, doi:10.1016/j.neucom.2018.03.067. [GitHub](https://github.com/blue-yonder/tsfresh)
 
-2. Wang, J., Song, X., & Farahi, A. Parkinson’s Disease Digital Biomarker DREAM Challenge. [Paper](https://www.biorxiv.org/content/10.1101/2020.01.13.904722v2.full) - [Challenge website](http://dreamchallenges.org/project/parkinsons-disease-digital-biomarker-dream-challenge/) - [Poster](http://midwestbigdatahub.org/wp-content/uploads/2017/09/Parkinson-DREAM-challenge-Poster.pdf).
+[2] Wang, J., Song, X., & Farahi, A. Parkinson’s Disease Digital Biomarker DREAM Challenge. [Paper](https://www.biorxiv.org/content/10.1101/2020.01.13.904722v2.full) - [Challenge website](http://dreamchallenges.org/project/parkinsons-disease-digital-biomarker-dream-challenge/) - [Poster](http://midwestbigdatahub.org/wp-content/uploads/2017/09/Parkinson-DREAM-challenge-Poster.pdf).
 
-3.  Schaff, J. Feature Generation to predict Parkinson’s Bradykinesia, Dyskinesia, and Tremor Symptoms ([syn10611666](https://www.synapse.org/#!Synapse:syn10611666/wiki/493491)) 
+[3]  Schaff, J. Feature Generation to predict Parkinson’s Bradykinesia, Dyskinesia, and Tremor Symptoms ([syn10611666](https://www.synapse.org/#!Synapse:syn10611666/wiki/493491)) 
 
 # Authors Statement
 
