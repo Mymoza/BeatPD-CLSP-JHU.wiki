@@ -162,11 +162,11 @@ We empirically decided to do a 5-fold cross-validation per patient. All the meas
 | 4  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
 
 *Table 2: Features used for CIS-PD for the different submissions*
-
+<!-- 
 🔴TODO: Laureano commented When we talk about tsfresh, we don’t specify how many features we are using. At some point we say that we added FFT and “Features extracted from the absolute value”. I thought we were already using most of tsfresh features. This text should be a “recipe” so if anyone wants to replicate our experiments, they can do it. 
 
 🔴 Nanxin, what's the difference between tsfresh at submission 1 and +tsfresh(fft(4-34)) ? Is it because previously we were using all features except those ones? 
-
+-->
 ### Submission 1 
 
 For the first submission, `tsfresh` was used to submit the predictions for all the subchallenges. The hyperparameters were tuned manually. The best hyperparameters chosen for that submission are shown in table 3. 
