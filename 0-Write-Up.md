@@ -26,8 +26,7 @@ For the duration of the challenge, we were exploring in parallel two approaches:
 
 #### Approach 2 - Autoencoder-ivectors-SVR:
 
-We trained a Deep Neural Network-based feature extractor (auto-encoder) to feed an i-vector extractor that provides a single vector per measurement. _{🔶Suggested edit: Maybe add a line describing i-vector first? eg: i-vector represents a signal in a compact way with a vector of fixed size, regardless of the length of the signal. We trained a Deep Neural Network-based feature extractor (auto-encoder) to feed an i-vector extractor and obtain a single vector per measurement)}_. Then, these i-vectors are employed with a SVR with linear kernel to predict the labels. _{🔶Suggested edit: Using i-vectors as features, a SVR with linear kernel is used to predict the labels }_
-
+The problem with using Deep Neural Network-based classifier techniques directly on signals from wearable devices is that there is only one label for a 20 minute file. So, the first step is to reduce the raw signal to features. We used an DNN based auto-encoder (AE) to extract features. Autoencoder as a neural network based feature extraction method achieves that is proven to be successful in generating abstract features of high dimensional data. Please note that the AE doesn’t use labels and maps serves to extract features. As the files are long enough, we can train the autoencoder. Later we use representational learning method called i-vector to convert the features into a vector of fixed size, regardless of the length of the signal. In this way, we used a combination of trained AE and i-vector extractor to obtain a single (fixed sized) vector per signal. Using i-vectors as features, we used Support Vector Regression (SVR) with linear kernel to predict the labels.
 
 Two different SVRs were used: `SVR` was used in the second submission, and `SVR Per Patient` was used in the 4th submission.
 
