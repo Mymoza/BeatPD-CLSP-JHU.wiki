@@ -3,7 +3,10 @@
 1. `cd /export/b19/mpgill/BeatPD/`
 2. `source activate keras_tf2`
 
-Unless stated otherwise, the basic parameters are 30 features, 400 frame length, and cis training database. 
+The features are extracted using a sliding window approach. A window of size `W` and shift `H` is used for selecting the data points from the smartwatch/smartphone signal. All three axis are selected and the selected data points are reshaped to generate a vector of size 3*W. An auto-encoder is used for dimensionality reduction and for projecting this vector into a much smaller dimension `d`.
+An auto-encoder consists of two parts: an encoder that maps the input data into a smaller latent space and a decoder which tries to reconstruct the input from the latent embedding. The goal of the auto-encoder is to reconstruct the input as closely as possible. The auto-encoder is trained with mean squared loss between the input and reconstruction. For the Auto-encoders, residual connection are used. Residual connection allow very deep networks to be trained. 
+
+Unless stated otherwise, the basic parameters are feature size `d` = 30, frame length `W` = 400, frame shift `H` = 200 and cis training database is used. 
 
 
 ## CIS-PD: training features 
