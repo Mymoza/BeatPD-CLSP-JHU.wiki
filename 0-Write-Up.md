@@ -40,7 +40,7 @@ Due to a lack of development dataset, for both approaches, we performed 5-fold c
 
 *Figure 1: Different data pre-processing options.*
 
-After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize _{🔶normalize or pre-process?}_ the signals by removing inactivity segments and offset.
+After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize <!-- _{🔶normalize or pre-process?}_ --> the signals by removing inactivity segments and offset.
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/how-create-masks.png]]
 
@@ -162,6 +162,7 @@ We empirically decided to do a 5-fold cross-validation per patient. All the meas
 | 4  | x, y, z, abs(delta_x), abs(delta_y), abs(delta_z)|
 
 *Table 2: Features used for CIS-PD for the different submissions*
+
 <!-- 
 🔴TODO: Laureano commented When we talk about tsfresh, we don’t specify how many features we are using. At some point we say that we added FFT and “Features extracted from the absolute value”. I thought we were already using most of tsfresh features. This text should be a “recipe” so if anyone wants to replicate our experiments, they can do it. 
 
@@ -398,14 +399,18 @@ For REAL-PD, we performed a gridsearch and applied global normalization. Unlike 
 
 For the final submission, we submitted:
 - `ON/OFF`:
-    - CIS-PD: 4th submission
-    - REAL-PD: 4th submission
+    - CIS-PD: 3rd submission + fold average
+    - REAL-PD: 3rd submission + fold average
 - `Tremor`:
     - CIS-PD: 3rd submission
-    - REAL-PD: 4th submission (because it has gridsearch)
-- `Dyskinesia`: 4th submission
+    - REAL-PD: 3rd submission
+- `Dyskinesia`: 
     - CIS-PD: 4th submission
     - REAL-PD: 4th submission
+
+The 3rd/4th submission means that we used the hyperparameters and method of that submission that we already described previously. There was only a modification for `ON/OFF`, where we used fold average. 
+
+Instead of training one model on the whole training set, we used our 5-fold to get five different models. We averaged predictions from those five models. The benefit of this approach is that for each model, we can use the test fold to do the early stop to avoid overfitting. Also, a combination of five systems may improve the overall performance.
 
 # Conclusion/Discussion
 
