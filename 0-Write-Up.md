@@ -22,7 +22,7 @@ For the duration of the challenge, we were exploring in parallel two approaches:
 
 #### Approach 1 - tsfresh-xgboost:
 
-`tsfresh` [1] was used before in similar challenges [2]. It extracts statistical data from the signal and it has been successfully applied on similar tasks. We choose `xgboost` because it is **good at handling tabular data coming from `tsfresh` data extraction. Also, decision trees can select important features and combine them to make strong predictions.
+`tsfresh` [1] was used before in similar challenges [2]. It extracts statistical data from the signal and it has been successfully applied on similar tasks. We choose `xgboost` because it handles well the tabular data coming from `tsfresh` data extraction. Also, decision trees can select important features and combine them to make strong predictions.
 
 #### Approach 2 - Autoencoder-ivectors-SVR:
 
@@ -49,9 +49,9 @@ After observing plots of the different signals, we could observe that some measu
 
 The offset was removed using a high pass filter. Then, we identified and removed inactivity by creating masks. These steps are explained in figure 2. For a segment to be identified as inactivity, two conditions needed to be met: 
 
-- **Condition 1:**`energy_of_measurement < energy_threshold`: `energy_threshold` is the value of energy above which the frame is considered to have activity. It is a percentage of the maximum energy level recorded in the measurement. For example, if `energy_threshold = 10`, then the threshold for each axis of the accelerometer will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold.  
+- **Condition 1:**`energy_of_measurement < energy_threshold`: <br> `energy_threshold` is the value of energy above which the frame is considered to have activity. It is a percentage of the maximum energy level recorded in the measurement. For example, if `energy_threshold = 10`, then the threshold for each axis of the accelerometer will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold.  
 
-- **Condition 2:** `duration_of_inactivity > duration_threshold`: is the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
+- **Condition 2:** `duration_of_inactivity > duration_threshold`: <br> `duration_threshold`is the minimum number of consecutive candidates to be removed before the candidates will be indeed removed and confirmed as inactivity. For example, we could decide to only remove sections that are at least 1 minute long of inactivity detected. If it's lower, we don't consider it as inactivity as it's not long enough and we keep the values. 
 
 In the cross-validation experiments, we analyzed the use of original data, offset removal (high pass filtering), and inactivity removal.
 
