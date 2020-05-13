@@ -36,17 +36,17 @@ Due to a lack of development dataset, for both approaches, we performed 5-fold c
 
 ## Data Pre-processing  
 
-[[/images/features-diagram.png|Different input data used]]
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/data-preprocessing-diagram.png|Different data pre-processing options]]
 
 *Figure ?: Different data pre-processing options.*
 
 After observing plots of the different signals, we could observe that some measurements had very straight lines that looked like the subject had to remove their watch as they were completely still. Also, in some cases, the signal had different offsets. Therefore, we tried to normalize _{🔶normalize or pre-process?}_ the signals by removing inactivity segments and offset.
 
-[[/images/features-diagram.png|Different input data used]]
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/how-create-masks.png]]
 
 *Figure ?: Steps and parameters to create inactivity masks that allow inactivity removal.*
 
-🔴 Sonal said this following part needed edit. I made some changes. Is it better? 
+🔴 Sonal said this following part needed an edit. I made some changes. Is it better? 
 
 The offset was removed using a high pass filter. Then, we identified and removed inactivity by creating masks. These steps are explained in figure ?. For a segment to be identified as inactivity, two conditions needed to be met: 
 
@@ -192,23 +192,23 @@ For the REAL-PD database, the hyperparameters used are the ones we found that wo
 
 For the second submission, we performed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterward, to the prediction in the evaluation.
 
-The pipeline for on/off is shown on Figure ?. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure 2 and 3 respectively show the pipeline for tremor and dyskinesia. 
+The pipeline for on/off is shown on Figure ?. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure ? and ? respectively show the pipeline for tremor and dyskinesia. 
 
 The parameters used are the same as for the first submission, and they are shown in table 3.
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-onoff-pipeline.png|Pipeline for on/off in the 2nd submission]]
 
-*Figure 2: Pipeline for on/off in the 2nd submission*
+*Figure ?: Pipeline for on/off in the 2nd submission*
 
 🔴 TODO: Update all figures number
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-tremor-pipeline.png|Pipeline for tremor in the 2nd submission ]]
 
-*Figure 2: Pipeline for tremor in the 2nd submission*
+*Figure ?: Pipeline for tremor in the 2nd submission*
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-dysk-pipeline.png|Pipeline for dyskinesia in the 2nd submission]]
 
-*Figure 3: Pipeline for dyskinesia in the 2nd submission*
+*Figure ?: Pipeline for dyskinesia in the 2nd submission*
 
 For the first two submissions, we found the best hyperparameters with CIS-PD database and we used the same ones for REAL-PD. 
 
@@ -282,9 +282,7 @@ For the REAL-PD database, the same predictions as submission 2 were used. One pi
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub4-onoff-tremor-pipeline.png|Pipeline for ON/OFF and tremor in the 4th submission]]
 
-*Figure 4: Pipeline of the 4th submission for ON/OFF and tremor.*
-
-🔴TODO: Add Per Patient tuning in the figure there. It's not correct. 
+*Figure ?: Pipeline of the 4th submission for ON/OFF and tremor.*
 
 `ON/OFF:` tsfresh+xgboost with per-patient tunning and using training data for stop criterion
 
