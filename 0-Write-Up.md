@@ -18,17 +18,30 @@ We used `tsfresh` to extract timeseries features followed by xgboost with hyperp
 
 # Background/Introduction
 
-For the duration of the challenge, we were exploring in parallel two approaches: using the tsfresh package to extract features and giving those features to an xgboost classifier, and a second approach is using autoencoder features and i-vector embeddings to characterize the time series and Support Vector Regressor (SVR) to predict the final scores. 
+For the duration of the challenge, we were exploring in parallel three approaches: using the tsfresh package to extract features and giving those features to an xgboost classifier, a second approach is using autoencoder features and i-vector embeddings to characterize the time series and Support Vector Regressor (SVR) to predict the final scores, and the third approach is a fusion. 
+
+![All approaches](https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/all_approaches.png)
+
+*Figure 0: All approaches.*
 
 #### Approach 1 - tsfresh-xgboost:
 
 `tsfresh` [1] was used before in similar challenges [2]. It extracts statistical data from the signal and it has been successfully applied on similar tasks. We choose `xgboost` because it handles well the tabular data coming from `tsfresh` data extraction. Also, decision trees can select important features and combine them to make strong predictions.
+*Figure 0: Summary of all approaches*
 
 #### Approach 2 - Autoencoder-ivectors-SVR:
 
-The problem with using Deep Neural Network-based classifier techniques directly on signals from wearable devices is that there is only one label for a 20 minute file. So, the first step is to reduce the raw signal to features. We used an DNN based auto-encoder (AE) to extract features. Autoencoder as a neural network based feature extraction method achieves that is proven to be successful in generating abstract features of high dimensional data. Please note that the AE doesn’t use labels and maps serves to extract features. As the files are long enough, we can train the autoencoder. Later we use representational learning method called i-vector to convert the features into a vector of fixed size, regardless of the length of the signal. In this way, we used a combination of trained AE and i-vector extractor to obtain a single (fixed sized) vector per signal. Using i-vectors as features, we used Support Vector Regression (SVR) with linear kernel to predict the labels.
+The problem with using Deep Neural Network-based classifier techniques directly on signals from wearable devices is that there is only one label for a 20-minute file. So, the first step is to reduce the raw signal to features. We used a DNN based auto-encoder (AE) to extract features. Autoencoder as a neural network-based feature extraction method achieves that is proven to be successful in generating abstract features of high dimensional data. Please note that the AE doesn’t use labels and maps serve to extract features. As the files are long enough, we can train the autoencoder. Later we use a representational learning method called i-vector to convert the features into a vector of fixed size, regardless of the length of the signal. In this way, we used a combination of trained AE and i-vector extractor to obtain a single (fixed-sized) vector per signal. We use PCA on the extracted i-vectors features. 
+
+Principal Component Analysis (PCA) is a technique used for dimensionality-reduction of data. The idea is to transform feature dimensions that are correlated with each other to a new set of dimensions (are called principal components which are eigenvectors of the covariance matrix) that are orthogonal to each other. The new dimensions are arranged in descending order of variation retention, so the first principal component contains the most variance, hence the most information. i-vectors after PCA are used as features for Support Vector Regression (SVR) with linear kernel to predict the labels.
 
 Two different SVRs were used: `SVR` was used in the second submission, and `SVR Per Patient` was used in the 4th submission.
+
+#### Approach 3 - Fusion:
+
+A fusion of the predictions from Approach I and Approach II was done using either: 
+-  Gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations.
+- Average of predictions
 
 Due to a lack of development dataset, for both approaches, we performed 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
 
@@ -174,6 +187,8 @@ For the first submission, `tsfresh` was used to submit the predictions for all t
 
 For the REAL-PD database, the hyperparameters used are the ones we found that worked best on CIS-PD.
 
+For this REAL-PD database, we train three models with the data that we have (for tsfresh): one for watch_accelerometer, other for watch_gyroscope, and one for phone_accelerometer. As some measurements on REAL-PD have watch_acceleromer + watch_gyroscope only, we predict the labels with these two signals and average the prediction. When we have three signals, we measure the distance between all three predictions and discard the one that is farther from the other two. We predict using the average of those two remainings.
+
 
 | Hyperparameters  	| Values           	|
 |------------------	|------------------	|
@@ -202,11 +217,11 @@ The parameters used are the same as for the first submission, and they are shown
 
 
 
-[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-tremor-pipeline.png|Pipeline for tremor in the 2nd submission ]]
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-tremor-pipeline-2.png|Pipeline for tremor in the 2nd submission ]]
 
 *Figure 4: Pipeline for tremor in the 2nd submission*
 
-[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-dysk-pipeline.png|Pipeline for dyskinesia in the 2nd submission]]
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-dysk-pipeline-2.png|Pipeline for dyskinesia in the 2nd submission]]
 
 *Figure 5: Pipeline for dyskinesia in the 2nd submission*
 
@@ -294,7 +309,7 @@ For the REAL-PD database, the same predictions as submission 2 were used. One pi
 
 Note: The difference between tsfresh and tsfresh with per-patient tuning is that the later uses different hyperparameter for different patient. Those hyperparameters come from the grid search based on our k-fold split for each patient. 
 
-[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub4-dysk-pipeline.png|Pipeline for dyskinesia in the 4th submission]]
+[[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub4-dysk-pipeline-2.png|Pipeline for dyskinesia in the 4th submission]]
 
 *Fig 7: Pipeline of the 4th submission for dyskinesia.*
 
