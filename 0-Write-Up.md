@@ -421,7 +421,7 @@ For the final submission, we submitted:
     - REAL-PD: 3rd submission
 - `Dyskinesia`: 
     - CIS-PD: 4th submission
-    - REAL-PD: 4th submission
+    - REAL-PD: 3rd submission
 
 The 3rd/4th submission means that we used the hyperparameters and method of that submission that we already described previously. There was only a modification for `ON/OFF`, where we used fold average. 
 
