@@ -14,7 +14,10 @@ Team: JHU-CLSP
 
 # Summary Sentence
 
-We used `tsfresh` to extract timeseries features followed by xgboost with hyperparameter search to predict the on/off status, and the severity of tremor. For dyskinesia we prepared a fusion of scores between `tsfresh` with xgboost and autoencoder-ivector-svr.
+In this project we propose several feature extraction and machine learning techniques to predict self-assessed on/off, tremor, and dyskinesia states within the BeatPD challenge.  For on/off  and tremor sub-challenges, we used `tsfresh` [1] to extract time-series features followed by xgboost with hyperparameter search. For dyskinesia sub-challenge, we fused results obtained using `tsfresh + xgboost` and `Autoencoder+i-vector+Support Vector Regression`.
+
+# Code availability
+All the code developed in this challenge is available in this [GitHub repository](https://github.com/Mymoza/BeatPD-CLSP-JHU)
 
 # Background/Introduction
 
@@ -27,7 +30,6 @@ For the duration of the challenge, we were exploring in parallel three approache
 #### Approach 1 - tsfresh-xgboost:
 
 `tsfresh` [1] was used before in similar challenges [2]. It extracts statistical data from the signal and it has been successfully applied on similar tasks. We choose `xgboost` because it handles well the tabular data coming from `tsfresh` data extraction. Also, decision trees can select important features and combine them to make strong predictions.
-*Figure 0: Summary of all approaches*
 
 #### Approach 2 - Autoencoder-ivectors-SVR:
 
@@ -40,7 +42,7 @@ Two different SVRs were used: `SVR` was used in the second submission, and `SVR 
 #### Approach 3 - Fusion:
 
 A fusion of the predictions from Approach I and Approach II was done using either: 
--  Gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations.
+- Gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations.
 - Average of predictions
 
 Due to a lack of development dataset, for both approaches, we performed 5-fold cross-validation and we analyzed results of each dataset (CIS-PD and Real-PD) separately.
@@ -60,7 +62,7 @@ After observing plots of the different signals, we could observe that some measu
 *Figure 2: Steps and parameters to create inactivity masks that allow inactivity removal.*
 
 
-The offset was removed using a high pass filter. Then, we identified and removed inactivity by creating masks. These steps are explained in figure 2. For a segment to be identified as inactivity, two conditions needed to be met: 
+The offset was removed using a high pass filter. Then, we identified and removed inactivity by creating masks. These steps are explained in figure 2. For a segment to be identified as inactivity, two conditions needed to be met:  
 
 - **Condition 1:**`energy_of_measurement < energy_threshold`: <br> `energy_threshold` is the value of energy above which the frame is considered to have activity. It is a percentage of the maximum energy level recorded in the measurement. For example, if `energy_threshold = 10`, then the threshold for each axis of the accelerometer will be 10% of that max value. Candidates to inactivity removal become every value that's lower than that threshold.  
 
@@ -207,15 +209,13 @@ For this REAL-PD database, we train three models with the data that we have (for
 
 For the second submission, we performed a label normalization for all subchallenges: we removed the mean label per participant in the training data. That mean was added, afterward, to the prediction in the evaluation.
 
-The pipeline for on/off is shown on Figure 3. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure 4 and 5 respectively show the pipeline for tremor and dyskinesia. 
+The pipeline for on/off is shown in Figure 3. For tremor and dyskinesia, a fusion of the predictions from Approach 1 (tsfresh + xgboost) and Approach 2 (autoencoder-ivectors-SVR) were made using gradient boosting regression. The regressor was trained with the predicted labels from the testing folds from cross-validations. Figure 4 and 5 respectively show the pipeline for tremor and dyskinesia. 
 
 The parameters used are the same as for the first submission, and they are shown in table 3.
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-onoff-pipeline.png|Pipeline for on/off in the 2nd submission]]
 
 *Figure 3: Pipeline for on/off in the 2nd submission*
-
-
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub2-tremor-pipeline-2.png|Pipeline for tremor in the 2nd submission ]]
 
@@ -307,7 +307,7 @@ For the REAL-PD database, the same predictions as submission 2 were used. One pi
 - tsfresh with per-patient tunning and using training data for stop criterion
 - i-vectors with SVR per-patient tunning
 
-Note: The difference between tsfresh and tsfresh with per-patient tuning is that the later uses different hyperparameter for different patient. Those hyperparameters come from the grid search based on our k-fold split for each patient. 
+Note: The difference between `tsfresh` and `tsfresh with per-patient tuning` is that the latter uses different hyperparameters for each subject. Those hyperparameters come from the grid search based on our k-fold split for each subject. 
 
 [[https://github.com/Mymoza/BeatPD-CLSP-JHU/blob/master/images/sub4-dysk-pipeline-2.png|Pipeline for dyskinesia in the 4th submission]]
 
@@ -371,7 +371,7 @@ Sonal changed it to Parameter
 
 The SVR Per-Patient tuning predictions are made by training one SVR per subject. However, the hyperparameters for the SVR are tuned for each subject individually, so they have different values for the `C` parameter of the SVR and also a different number of components when PCA is performed. 
 
-To find which configuration is the best for each subject, we compute the weighted final score(*) over the 5 folds for each subject. Then, we choose the configuration that has the lowest weighted final score as the best configuration. 
+To find which configuration is the best for each subject, we compute the weighted final score over the 5 folds for each subject. Then, we choose the configuration that has the lowest weighted final score as the best configuration. 
 
 Initially, we made some experiments with different kernels and epsilon values, but the best results were obtained with a linear kernel and an epsilon of 0.1, so these values are constant in the results reported in table 6. The gamma was also set at auto. 
 
@@ -391,7 +391,7 @@ Initially, we made some experiments with different kernels and epsilon values, b
 
 *Table 6: Best hyperparameters for each subject found on dysk_orig_auto60* 
 
-For REAL-PD, we performed a gridsearch and applied global normalization. Unlike CIS-PD, there was no per-patient tuning. We tried to tuned the best parameters for each task and each subtype (phone_accelerometer, watch_accelerometer, watch_gyroscope), but the best results overall were obtained with tremor and watch_gyroscope. So we used those parameters across the three tasks and subtypes hoping for better generalization. 
+For REAL-PD, we performed a gridsearch and applied global normalization. Unlike CIS-PD, there was no per-patient tuning. We tried to tune the best parameters for each task and each subtype (phone_accelerometer, watch_accelerometer, watch_gyroscope), but the best results overall were obtained with tremor and watch_gyroscope. So we used those parameters across the three tasks and subtypes hoping for better generalization.  
 
 | Hyperparameters  	| Values           	|
 |------------------	|------------------	|
