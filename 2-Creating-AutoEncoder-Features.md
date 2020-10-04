@@ -80,7 +80,13 @@ The arguments you should be aware of:
 
 - `AE_60ft_320fl_orig_inactivity_removed` : 60 ft, frame length 320, original data. Inactivity is removed. 
 
+-`$ python train_AE.py --latent_dim 60 -dlP '{"my_data_path":"/home/sjoshi/codes/python/BeatPD/data/BeatPD/cis-pd.training_data.high_pass/","remove_inactivity":"False"}' --saveAEFeats --saveFeatDir "/export/b19/mpgill/BeatPD/AE_60ft_400fl_high_pass/"`
 
+- `AE_60ft_400fl_high_pass`
+
+-`$ python train_AE.py --latent_dim 60 -dlP '{"my_data_path":"/home/sjoshi/codes/python/BeatPD/data/BeatPD/cis-pd.training_data.high_pass/","remove_inactivity":"True", "my_mask_path": "/home/sjoshi/codes/python/BeatPD/data/BeatPD/cis-pd.training_data.high_pass_mask/"}' --saveAEFeats --saveFeatDir "/export/b19/mpgill/BeatPD/AE_60ft_400fl_high_pass_inactivity_removed/"`
+
+- `AE_60ft_400fl_high_pass_inactivity_removed`
 
 ## CIS-PD: Ancillary features 
 
